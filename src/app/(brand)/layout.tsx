@@ -49,6 +49,7 @@ export default async function BrandLayout({
           {!acting && <Link href="/brand/agencies">Agencies</Link>}
           {can("assistant") && <Link href="/brand/assistant">Assistant</Link>}
           {!acting && <Link href="/workspaces">Switch workspace</Link>}
+          {!acting && <Link href="/brand/finance">Finance</Link>}
         </nav>
       </header>
       <div id="brand-main" className="mk-brand-area">

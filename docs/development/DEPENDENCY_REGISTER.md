@@ -111,3 +111,6 @@ No new package. Unmet: M26 team roles (separate reviewers and contributors), fil
 ## M23 dependencies
 
 No new package. Unmet: M24 messaging, M25 notifications and expiry reminders, M26 roles for client-side approvers, M27 Agency subscriptions, M22 budgets (fees are kept separate either way), cross-client reports, delegation for the M12 collaboration and M13 commercial workspaces (their access checks are participant-based and refuse Agencies), the original M23 requirement list. Functions added later (for example M22) are refused for Agencies until mapped to an area.
+## M22
+
+No package additions. Reuses existing Next.js, React, Zod, Supabase, Radix dialogs and Lucide. Live database validation requires disposable PostgreSQL or a legitimate Supabase test environment. Shared obligation and reservation adapters plus M19/M20/M23/M25/M26/M27/M30 integrations remain outstanding.

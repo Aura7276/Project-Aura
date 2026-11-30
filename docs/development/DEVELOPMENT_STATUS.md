@@ -1,5 +1,7 @@
 # Development status
 
+**M22 — In progress (30 November 2026).** Finance core and shared Brand navigation are implemented on feature/m22-brand-finance, integrated with origin/main through M23 (6aed84b). This is not completion of all 73 requirements. Database deployment, shared obligations/reservations and further financial workflows remain pending. See [M22 report](M22_FINANCE_REPORT.md) and [individual requirement status](M22_REQUIREMENTS_TRACEABILITY.md).
+
 **M15 — In progress.** The owner authorized the recovered Brand Dashboard scope on 27 November 2026. A private planning dashboard and development preview are implemented locally on feature/m15-brand-dashboard. M14 integration, original requirement reconciliation and validation remain pending. See [M15 report](M15_BRAND_DASHBOARD.md).
 
 **M13 — In progress.** Earnings, private ledger, invoices and shared M12 payment reports are implemented locally on feature/m13-commercial-workspace. Tests and validation were skipped under the build-only instruction. Hosted migration and remaining commercial integrations are pending. See [M13 report](M13_COMMERCIAL_WORKSPACE.md).

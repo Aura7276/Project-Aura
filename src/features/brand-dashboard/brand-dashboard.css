@@ -1245,3 +1245,22 @@
 .bh-business a:hover {
   background: rgba(127, 127, 127, 0.12);
 }
+.bh-sidebar nav > div {
+  display: contents;
+}
+.bh-sidebar .bh-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #c7c0d5;
+}
+.bh-sidebar .bh-nav-link[aria-current="page"] {
+  background: #41334e;
+  color: #fff;
+}
+.bh-sidebar .bh-nav-link:hover {
+  background: #383044;
+}

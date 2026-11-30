@@ -4,13 +4,18 @@ import { eligible } from "@/server/auth/session";
 import { BrandDashboard } from "@/features/brand-dashboard/dashboard";
 import { saveBrandHome } from "@/features/brand-dashboard/actions";
 import { defaultFocus, type Home } from "@/features/brand-dashboard/model";
+import { brandSections } from "@/features/brand-dashboard/model";
 export const metadata = { title: "Brand workspace" };
 export default async function Page({
   params,
+  searchParams,
 }: {
   params: Promise<{ workspace: string }>;
+  searchParams: Promise<{ section?: string }>;
 }) {
   const { workspace } = await params;
+  const requested = (await searchParams).section;
+  const section = brandSections.find((s) => s === requested) ?? "Home";
   if (!z.uuid().safeParse(workspace).success) notFound();
   const { client } = await eligible();
   const { data: memberships, error: denied } =
@@ -40,6 +45,7 @@ export default async function Page({
   return (
     <main>
       <BrandDashboard
+        initialSection={section}
         initial={error || !data ? fallback : data}
         offline={!!error || !data}
         execute={saveBrandHome.bind(null, workspace)}

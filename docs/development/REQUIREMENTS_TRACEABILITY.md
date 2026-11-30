@@ -548,3 +548,6 @@ Original M23-F identifiers are unavailable (partial reconstruction of 71 histori
 | G11 Offboarding revokes access, keeps records                                                                                 | Implemented (local PostgreSQL) | Either side ends the relationship; grants and assignments end at once; fees, approvals, grant history and activity kept                                                                                                                                                                            |
 
 Source — AURA_Requirements_v0.14/modules/M23_agency_studio.md. See `M23_COMPLETE_REPORT.md`.
+## M22 — Brand Finance
+
+Each of M22-F01–M22-F73 is tracked individually in [M22_REQUIREMENTS_TRACEABILITY.md](M22_REQUIREMENTS_TRACEABILITY.md). Source implementation, database validation and acceptance are distinguished. Overall status: In progress.

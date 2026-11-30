@@ -104,3 +104,10 @@ export function dateKey(d = new Date()) {
     String(d.getDate()).padStart(2, "0"),
   ].join("-");
 }
+export const brandSections = [
+  "Home",
+  "Priorities",
+  "Signals",
+  "Collaborations",
+  "Workspace",
+] as const;

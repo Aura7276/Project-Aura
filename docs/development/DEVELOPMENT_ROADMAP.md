@@ -27,3 +27,9 @@ M05 implemented locally; awaiting owner review. Next module not authorized.
 ## M06 status
 
 M06 implemented locally; awaiting owner review. Next module not authorized.
+
+## Current owner-authorized M22 work
+
+M22 — In progress on feature/m22-brand-finance. The owner explicitly authorized this stage and integration of existing modules as one application. Available upstream work through M20 is integrated. Local M16 drafts are preserved; this does not imply M16 or M21 completion. Finance core and shared Brand navigation are implemented; see M22_FINANCE_REPORT.md for release gates and all 73 requirement statuses. Later modules are not authorized by this task.
+
+30 November update: origin/main through M23 is now integrated. M21 source is present. Unfinished M16 drafts remain separate from M22 delivery.

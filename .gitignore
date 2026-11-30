@@ -57,3 +57,6 @@ dist/
 tmp/
 logs/
 !/.env.example
+
+# Isolated browser run artifacts may contain private state
+/test-results-*/
