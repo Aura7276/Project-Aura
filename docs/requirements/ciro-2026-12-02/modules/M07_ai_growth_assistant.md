@@ -67,3 +67,7 @@ Server-mediated tools with scoped authorization, no autonomous commercial commit
 
 ## Outstanding decisions / dependencies
 AI provider, cost caps, languages, moderation, data retention, trend access and media analysis limits pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M07 — In progress: recommendations resolve a review only within the authenticated Creator workspace and preserve original Reel, observations, hypothesis and limitations. Manual hypotheses are explicitly untested, never represented as AI-generated recommendations or calibrated confidence. Existing growth recommendations remain accessible. Automated audit/trend personalization depends on verified upstream evidence; editable M08 handoff uses the review ID.
