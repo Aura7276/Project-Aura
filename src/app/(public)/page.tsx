@@ -1,4 +1,6 @@
 import { rollout } from "@/config/collaborations";
+import { pilotEnabled } from "@/config/pilot";
+import { PilotLanding } from "@/features/pilot/landing";
 import Link from "next/link";
 
 import Image from "next/image";
@@ -50,6 +52,7 @@ function Entries() {
   );
 }
 export default function Home() {
+  if (pilotEnabled) return <PilotLanding />;
   return (
     <article className="aura-home">
       <section className="home-hero">

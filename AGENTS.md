@@ -19,3 +19,7 @@ Follow docs/development/AGENT_HANDOVER.md for the current approved stage. Use on
 ## Interface development
 
 Follow docs/architecture/DESIGN_SYSTEM.md for all public and workspace UI. Inspect the shared layouts and route-specific evidence in docs/development/evidence/design-refinement before introducing a new visual pattern.
+
+## Approved Ciro pilot overlay — 2 December 2026
+
+Read docs/requirements/ciro-2026-12-02/18_APPROVED_PILOT_CHANGESET.md and CHANGE_MANIFEST.md alongside the preserved original baseline. The owner authorizes M01–M13 and the M25 trend-alert overlay on feature/ciro-product-strategy-realignment, including module commits and pushes, but no merge to main. Preserve legacy capabilities behind rollout configuration. Unresolved provider coverage, niche and operational thresholds must stay configurable and fail closed where required. The current instruction prioritizes implementation and lightweight checks over extensive testing or acceptance reports. Do not label unexecuted tests or unavailable integrations as successful.

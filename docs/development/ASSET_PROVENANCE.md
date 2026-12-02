@@ -82,3 +82,5 @@ No images. Screenshots in `docs/development/evidence/m19/` show real pages with 
 ## M22 Finance
 
 No photography or generated decorative assets. Budget utilization uses recorded amounts in responsive CSS bars. Neutral workspace initial uses the shared BrandFrame avatar. Development fixture charts and records are explicitly labelled. No asset substitution is required for financial logic.
+
+| PILOT-M01-REEL | Homepage / audit example | Creator-owned cooking Reel placeholder | Responsive 3:4 desktop, 4:3 mobile | src/features/pilot/landing.tsx .pilot-film | Placeholder; final media deferred |

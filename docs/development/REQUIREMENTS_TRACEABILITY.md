@@ -551,3 +551,7 @@ Source — AURA_Requirements_v0.14/modules/M23_agency_studio.md. See `M23_COMPLE
 ## M22 — Brand Finance
 
 Each of M22-F01–M22-F73 is tracked individually in [M22_REQUIREMENTS_TRACEABILITY.md](M22_REQUIREMENTS_TRACEABILITY.md). Source implementation, database validation and acceptance are distinguished. Overall status: In progress.
+
+## Ciro pilot implementation
+
+AURA-PILOT-M01 — Implemented: gated audit-to-next-Reel homepage; illustrative example labelled; legacy homepage retained. Manual acceptance pending. Remaining pilot requirements are In progress, not completed by importing their specification. Approved overlay: ../requirements/ciro-2026-12-02/18_APPROVED_PILOT_CHANGESET.md.
