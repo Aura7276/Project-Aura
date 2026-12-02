@@ -1,9 +1,15 @@
 import Link from "next/link";
 import { Instagram, ArrowUpRight } from "lucide-react";
 import { loadState } from "@/server/creator/service";
+import { startPilot } from "@/features/pilot/onboarding-actions";
 
-export default async function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ notice?: string }>;
+}) {
   await loadState();
+  const notice = (await searchParams).notice;
   return (
     <>
       <p className="ob-note">Your first useful insight starts here</p>
@@ -17,6 +23,12 @@ export default async function Page() {
         without it.
       </p>
       <div className="ob-box">
+        {notice === "setup" && (
+          <p role="alert">
+            We couldn’t open your workspace. Please retry, or complete the
+            guided setup below.
+          </p>
+        )}
         <Instagram size={32} aria-hidden="true" />
         <h2>Instagram</h2>
         <p role="status">
@@ -30,11 +42,18 @@ export default async function Page() {
           </p>
         </details>
         <div className="ob-actions">
-          <Link className="ob-btn primary" href="/onboarding/creator?skip=1">
-            Skip for now <ArrowUpRight size={16} />
-          </Link>
+          <form action={startPilot}>
+            <button className="ob-btn primary">
+              Skip for now <ArrowUpRight size={16} />
+            </button>
+          </form>
         </div>
       </div>
+      <p>
+        <Link href="/onboarding/creator?skip=1">
+          Prefer a guided profile setup?
+        </Link>
+      </p>
       <Link href="/workspaces">Switch workspace</Link>
     </>
   );

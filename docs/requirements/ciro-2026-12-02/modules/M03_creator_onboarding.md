@@ -56,3 +56,7 @@ At least one relevant individual account with 100+ followers for standard influe
 
 ## Outstanding decisions / dependencies
 Exact mandatory field list, verification triggers and AI provider pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M03 — Implemented private progressive activation and Skip for now without invented profile answers or a generated plan. Existing detailed onboarding remains available as guided enrichment. The additive migration 20261217000100 requires deployment; failed activation displays a retry and guided-setup fallback. Existing identity and database ownership checks remain mandatory. Live first-audit generation depends on M05/M06.
