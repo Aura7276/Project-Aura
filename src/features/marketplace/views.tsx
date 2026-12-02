@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pilotEnabled } from "@/config/pilot";
 import { notFound } from "next/navigation";
 import { studioContext } from "@/server/studio/service";
 import { market, reasonText, type MReason } from "@/server/market/service";
@@ -148,12 +149,14 @@ function Filters({ sp, action }: { sp: SP; action: string }) {
           name="category"
           defaultValue={one(sp, "category") ?? ""}
         >
-          <option value="">All types</option>
-          {Object.entries(categories).map(([k, l]) => (
-            <option key={k} value={k}>
-              {l}
-            </option>
-          ))}
+          {!pilotEnabled && <option value="">All types</option>}
+          {Object.entries(categories)
+            .filter(([k]) => !pilotEnabled || k === "ugc")
+            .map(([k, l]) => (
+              <option key={k} value={k}>
+                {l}
+              </option>
+            ))}
         </select>
       </div>
       <div className="st-field">

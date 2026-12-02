@@ -70,3 +70,7 @@ Mandatory eligibility independent of ranking. Conditional requirements checked a
 
 ## Outstanding decisions / dependencies
 Matching weights, privacy thresholds, moderation policy and category sequencing M17/M29.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M10 — In progress: discovery is restricted server-side to paid UGC in the owner-configured niche; the feed fails closed while the niche/migration is absent. The owner sets aura_pilot.configuration.niche, preserving existing campaign schemas and eligibility. Usage terms now appear on campaign cards alongside pay, deliverables, deadlines and eligibility. Legacy direct campaign/history workflows remain intact. This adds no fabricated briefs; real pilot inventory and niche selection remain operational dependencies. Disable both AURA_PILOT_ENABLED and the database pilot configuration to restore full discovery.

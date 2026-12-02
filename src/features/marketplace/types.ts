@@ -58,6 +58,7 @@ export type Detail = Card & {
   reported: boolean;
 };
 export type Feed = {
+  pilot_configured?: boolean;
   items: Card[];
   hidden_count: number;
   below_threshold: boolean;

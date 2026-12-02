@@ -5,6 +5,7 @@ import {
   daysLeft,
   deliverableCount,
   moneyText,
+  rightsText,
   type Category,
 } from "./rules";
 import type { Card, Eligibility } from "./types";
@@ -117,6 +118,7 @@ export function CampaignCard({
           </ul>
         </div>
       )}
+      <p className="mk-sub">Usage: {rightsText(c.rights)}</p>
       <div className="mk-row mk-raise">
         <form action={act.toggleBookmark}>
           <input type="hidden" name="id" value={c.id} />

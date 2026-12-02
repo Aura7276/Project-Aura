@@ -1,4 +1,5 @@
 import "server-only";
+import { pilotEnabled } from "@/config/pilot";
 import {
   actingId,
   delegationFor,
@@ -119,8 +120,15 @@ export async function brandContext(preferred?: string) {
   };
 }
 export const market = {
-  feed: (c: Rpc, ws: string, f: Record<string, unknown>) =>
-    call<Feed>(c, "aura_market_feed", { p_workspace: ws, p_filters: f }),
+  feed: async (c: Rpc, ws: string, f: Record<string, unknown>) => {
+    const result = await call<Feed>(c, "aura_market_feed", {
+      p_workspace: ws,
+      p_filters: pilotEnabled ? { ...f, category: "ugc", money_only: true } : f,
+    });
+    if (pilotEnabled && result.ok && result.value.pilot_configured !== true)
+      return { ...result, value: { ...result.value, items: [] } };
+    return result;
+  },
   campaign: (c: Rpc, ws: string, id: string) =>
     call<Detail>(c, "aura_market_campaign", {
       p_workspace: ws,
