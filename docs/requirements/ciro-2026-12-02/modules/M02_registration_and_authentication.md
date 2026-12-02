@@ -49,3 +49,7 @@ Account, membership, onboarding, verification and MFA are independent. Workspace
 
 ## Outstanding decisions / dependencies
 Exact commercial mobile triggers, recovery procedure, session retention and OAuth/SMTP configuration remain open.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M02 — In progress: eligible Creator workspace entry now routes to connect-first setup, with an explicit unavailable-provider message and Skip for now. Identity, MFA and workspace ownership checks are retained. Live Meta authorization is an M05 dependency; no successful connection is simulated.

@@ -1,13 +1,20 @@
 import Link from "next/link";
+import { pilotEnabled } from "@/config/pilot";
 import { redirect } from "next/navigation";
 import { loadState } from "@/server/creator/service";
 import { nextStep, progress } from "@/features/creator-onboarding/progress";
 import { aiAvailability } from "@/features/creator-onboarding/ai";
 import { Progress } from "@/features/creator-onboarding/step-shell";
 
-export default async function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ skip?: string }>;
+}) {
   const { state } = await loadState();
   if (state.profile?.activated_at) redirect("/onboarding/creator/complete");
+  if (pilotEnabled && (await searchParams).skip !== "1")
+    redirect("/onboarding/creator/connect");
   const next = nextStep(state);
   const started = Object.keys(state.onboarding?.steps ?? {}).length > 0;
   const ai = aiAvailability();

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { pilotEnabled } from "@/config/pilot";
 import { eligible } from "@/server/auth/session";
 import { chooseWorkspace } from "@/features/auth/actions";
 export default async function Page({
@@ -24,6 +25,18 @@ export default async function Page({
     }[]
   ).find((w) => w.id === id);
   if (!w) notFound();
+  if (
+    pilotEnabled &&
+    w.kind === "creator" &&
+    w.role === "owner" &&
+    w.status === "open"
+  ) {
+    redirect(
+      w.onboarding === "completed"
+        ? "/creator/dashboard"
+        : "/onboarding/creator/connect",
+    );
+  }
   return (
     <>
       <h1>{w.name}</h1>
