@@ -358,6 +358,20 @@ export function ProfileSite({
   p: PublicProfile;
   preview?: boolean;
 }) {
+  const reels = p.portfolio.filter(
+    (i) =>
+      i.link &&
+      /^https:\/\/(www\.)?instagram\.com\/reel\/[A-Za-z0-9_-]+\/?(?:\?.*)?$/.test(
+        i.link,
+      ),
+  );
+  const selectedReels = [...reels]
+    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .slice(0, 20);
+  const lead = p.section_order.includes("portfolio")
+    ? p.portfolio.find((i) => i.featured)
+    : undefined;
+  const instagram = p.accounts.find((a) => a.platform === "instagram");
   const blocks: Record<string, React.ReactNode> = {
     about: p.about ? (
       <section className="pf-section" aria-labelledby="s-about">
@@ -377,10 +391,35 @@ export function ProfileSite({
       <section className="pf-section" aria-labelledby="s-portfolio">
         <h2 id="s-portfolio">{profileSections.portfolio}</h2>
         <div className="pf-grid">
-          {p.portfolio.map((i) => (
-            <Item key={i.ref_id} i={i} />
-          ))}
+          {p.portfolio
+            .filter((i) => !reels.includes(i))
+            .map((i) => (
+              <Item key={i.ref_id} i={i} />
+            ))}
         </div>
+        {selectedReels.length > 0 && (
+          <>
+            <h3>Selected Reels</h3>
+            <p className="pf-small">
+              Chosen by the Creator · original posts open on Instagram
+            </p>
+            <div className="pf-grid">
+              {selectedReels.map((i) => (
+                <Item key={i.ref_id} i={i} />
+              ))}
+            </div>
+            {instagram && (
+              <a
+                className="pf-btn"
+                href={`https://www.instagram.com/${encodeURIComponent(instagram.handle.replace(/^@/, ""))}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                See more on Instagram ↗
+              </a>
+            )}
+          </>
+        )}
       </section>
     ) : null,
     case_studies: p.case_studies.length ? (
@@ -464,6 +503,11 @@ export function ProfileSite({
             verification is available.
           </p>
         </header>
+        {lead && (
+          <section className="pf-section" aria-label="Featured work">
+            <Item i={lead} />
+          </section>
+        )}
         <main id="profile">
           {p.section_order.map((k) => (
             <div key={k}>{blocks[k]}</div>

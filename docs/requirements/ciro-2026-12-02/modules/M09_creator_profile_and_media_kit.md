@@ -69,3 +69,7 @@ Separate private, public, discovery and restricted kit projections. Hosted snaps
 
 ## Outstanding decisions / dependencies
 Username rules, templates, storage, link expiry, PDF architecture and analytics retention pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M09 — In progress: existing anonymous public projection now leads with explicitly featured, published work when the portfolio section is visible. Selected public Instagram Reels are pinned-first, limited to 20, with original links and an Instagram continuation from the published account. Existing per-item/section hiding and publication controls remain authoritative; private review tables are never queried by the public renderer. Automated latest-Reel sync, source timestamps and refreshed performance metrics remain M05 dependencies; the UI calls this selected work, not a live synced feed.
