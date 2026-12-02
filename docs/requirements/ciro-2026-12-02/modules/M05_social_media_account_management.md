@@ -54,3 +54,7 @@ Unique active verified claim enforced atomically. No unauthorized scraping; do n
 
 ## Outstanding decisions / dependencies
 Verification challenge details, freshness thresholds, retention, platform adapters and provider approval pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M05 — In progress: private original-MP4 upload fallback, ownership acknowledgement, file type/size checks, tenant-scoped upload reservations, upload-abuse limit, quarantine-only storage and explicit absence of Instagram performance data. Disabled by default via AURA_REEL_UPLOADS; requires migration 20261217000200 and a scanner before media can be consumed. Meta authorization, incremental sync and token lifecycle are not implemented: reviewed Meta app/scopes/account coverage and provider configuration remain dependencies. Manual account functionality is preserved.
