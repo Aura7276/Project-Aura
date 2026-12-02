@@ -59,3 +59,7 @@ No sum of unique audiences across platforms without deduplication evidence. Miss
 
 ## Outstanding decisions / dependencies
 Metric dictionary, cohort minimums, forecast thresholds, retention and advanced analytics scope pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M06 — In progress: private, source-linked manual Reel review covers opening, visual/spoken hook, pacing, caption and payoff; observations, hypotheses, next tests and limitations remain distinct. No missing metric becomes zero and no automated video analysis is claimed. Migration 20261217000300 awaits deployment. Authorized media analysis/model evaluation, matched performance baselines and permitted multi-account trend ingestion remain dependencies, not completed features.
