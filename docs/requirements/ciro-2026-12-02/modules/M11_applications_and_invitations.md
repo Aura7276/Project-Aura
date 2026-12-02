@@ -76,3 +76,7 @@ Proposed app states draft/submitted/review/clarification/shortlisted/waitlisted/
 
 ## Outstanding decisions / dependencies
 Review lock triggers, reservation expiry, rate limits, reapplication policy and retention pending M12/M17/M18/M29.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M11 — In progress: database triggers enforce owner-configurable concurrent application and combined invitation/enquiry caps with serialized checks. Defaults are unset and fail closed for new submissions/outreach; existing active workflows can progress or close. Explicit Brand decisions and existing Creator notifications are retained and highlighted. Existing M09 sample reuse is preserved. Curated matching beyond existing relevance and automatic communicated application expiry are not claimed complete.

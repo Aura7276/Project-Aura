@@ -456,7 +456,11 @@ export async function BrandApplicationView({ id, sp }: { id: string; sp: SP }) {
           <CandidatePanel w={b.workspaceId} appId={a.id} status={a.status} />
           {!closed && (
             <section className="st-card ap-preview" aria-labelledby="h-d">
-              <h2 id="h-d">Decision</h2>
+              <h2 id="h-d">Close the loop</h2>
+              <p className="st-hint">
+                Record a decision when your review is finished. The Creator
+                receives the status update.
+              </p>
               <EntityForm
                 action={act.decide}
                 label="Decision"

@@ -4,6 +4,8 @@ import { classify, type ServiceError } from "@/server/creator/service";
 
 type Rpc = Pick<SupabaseClient, "rpc">;
 export type AReason =
+  | "pilot_limit"
+  | "pilot_setup"
   | "confirm"
   | "pitch"
   | "account"
@@ -25,6 +27,8 @@ export type AReason =
 export type AResult<T> =
   { ok: true; value: T } | { ok: false; error: ServiceError; reason: AReason };
 const reasonOf = (code: string | null, m: string): AReason => {
+  if (/Pilot limits not configured/i.test(m)) return "pilot_setup";
+  if (/Pilot active .* limit reached/i.test(m)) return "pilot_limit";
   if (/Confirm the/i.test(m)) return "confirm";
   if (/Pitch required/i.test(m)) return "pitch";
   if (/Choose the account/i.test(m)) return "account";
@@ -45,6 +49,10 @@ const reasonOf = (code: string | null, m: string): AReason => {
   return "generic";
 };
 export const reasonText: Record<AReason, string> = {
+  pilot_limit:
+    "Your active pilot slots are full. Close an existing application or outreach before starting another.",
+  pilot_setup:
+    "New pilot applications and outreach are not open yet. Your existing work is unchanged.",
   confirm: "Tick the confirmation box before sending.",
   pitch:
     "Write a pitch of at least 50 characters (this campaign does not use quick apply).",
