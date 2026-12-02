@@ -96,6 +96,13 @@ export function Editor({
   );
   return (
     <section className="cs-editor">
+      {item.sourceReview && (
+        <p>
+          <a href={`/creator/recommendations?review=${item.sourceReview}`}>
+            Source review & limitations ↗
+          </a>
+        </p>
+      )}
       <div className="cs-toolbar">
         <button
           onClick={async () => {

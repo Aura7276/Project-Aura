@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, ArrowUpRight } from "lucide-react";
+import { Camera, ArrowUpRight } from "lucide-react";
 import { loadState } from "@/server/creator/service";
 import { startPilot } from "@/features/pilot/onboarding-actions";
 
@@ -29,7 +29,7 @@ export default async function Page({
             guided setup below.
           </p>
         )}
-        <Instagram size={32} aria-hidden="true" />
+        <Camera size={32} aria-hidden="true" />
         <h2>Instagram</h2>
         <p role="status">
           Connection is not available yet. Your account has not been connected.
@@ -58,3 +58,4 @@ export default async function Page({
     </>
   );
 }
+

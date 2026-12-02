@@ -21,6 +21,7 @@ const link = z.union([
   z.url({ protocol: /^https?$/ }).max(2048),
 ]);
 export const itemSchema = z.object({
+  sourceReview: z.uuid().optional(),
   id: z.uuid(),
   title: z.string().trim().min(1).max(180),
   format: z.enum(formats),

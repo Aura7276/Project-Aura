@@ -68,3 +68,7 @@ Production state independent of contract approval. Proposed idea/planned/draftin
 
 ## Outstanding decisions / dependencies
 Storage/file limits, revision retention, reminders and exact transition policy pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M08 — In progress: explicit review-to-draft handoff reuses Content Studio, with hook/script/shot-list structure, caption editor, original Reel reference and immutable tenant-validated review origin. Repeated handoffs reopen the same draft. Existing publication URL and observations retain outcomes without automatic posting. Source links remain visible in the editor. These are editable creator-led drafts, not claimed AI output; measured comparable-result linking remains pending.

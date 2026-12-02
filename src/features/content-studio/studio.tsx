@@ -49,6 +49,7 @@ export function ContentStudio({
   historyAction,
   initialResources = [],
   resourceAction,
+  initialEditingId,
 }: {
   initialResources?: Resource[];
   resourceAction?: StoreResource;
@@ -59,10 +60,13 @@ export function ContentStudio({
   offline?: boolean;
   saveAction?: Persist;
   historyAction?: (id: string) => Promise<Version[]>;
+  initialEditingId?: string;
 }) {
   const [records, update] = useState(initial),
     [section, select] = useState(initialView),
-    [editing, edit] = useState<RecordItem | null>(null),
+    [editing, edit] = useState<RecordItem | null>(
+      initial.find((r) => r.item.id === initialEditingId) ?? null,
+    ),
     [query, search] = useState(""),
     [filter, setFilter] = useState("All content");
   const [resources, setResources] = useState(initialResources);
