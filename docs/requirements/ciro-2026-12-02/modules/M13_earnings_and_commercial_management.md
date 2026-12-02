@@ -85,3 +85,7 @@ Use exact monetary precision and original currencies. Outstanding = adjusted eli
 
 ## Outstanding decisions / dependencies
 Tax/invoice validation, precision and rounding, FX provider, retention, accounting definitions and future payment providers pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M13 — Implemented pilot earnings priority: payer, outstanding amount, due date, overdue/dispute status and off-platform context precede financial summaries. Shared payment records explicitly distinguish Brand reporting from Creator receipt acknowledgement, using existing independently authorized confirmation flows. Existing ledgers, invoices and financial tools remain accessible. No wallet/settlement capability is implied. Hosted integration and manual acceptance remain pending.

@@ -65,7 +65,8 @@ export function CollaborationPayments({
         </button>
       </header>
       <p className="en-muted">
-        External payments reported by each party. Creator expenses stay private.
+        Payments happen outside AURA. A Brand’s report is not a Creator’s
+        receipt confirmation.
       </p>
       <p role="status" className="en-notice">
         {message}
@@ -131,6 +132,17 @@ export function CollaborationPayments({
             <strong>{money(r.amount, r.currency)}</strong>
           </header>
           <p>{r.note}</p>
+          <p className="en-muted">
+            {r.status === "Disputed"
+              ? "The parties disagree about this payment."
+              : r.side === "brand"
+                ? r.status === "Confirmed"
+                  ? "Creator confirmed receipt."
+                  : "Creator receipt is not confirmed."
+                : r.status === "Confirmed"
+                  ? "Creator-reported receipt acknowledged by the Brand."
+                  : "Receipt reported by the Creator; Brand acknowledgement pending."}
+          </p>
           <small>
             {r.date} · {r.reference || "No reference recorded"}
           </small>

@@ -1,4 +1,5 @@
 import { studioContext } from "@/server/studio/service";
+import { pilotEnabled } from "@/config/pilot";
 import { EarningsStudio } from "@/features/earnings/studio";
 import { emptyLedger } from "@/features/earnings/model";
 import { executeCommercial } from "@/features/earnings/actions";
@@ -10,6 +11,7 @@ export default async function Page() {
   });
   return (
     <EarningsStudio
+      pilot={pilotEnabled}
       initial={error ? emptyLedger : data}
       offline={!!error}
       execute={executeCommercial}

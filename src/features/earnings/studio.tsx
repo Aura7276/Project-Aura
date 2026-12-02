@@ -111,12 +111,14 @@ export function EarningsStudio({
   preview = false,
   offline = false,
   initialTab = "Overview",
+  pilot = false,
 }: {
   initial: Ledger;
   execute?: Execute;
   preview?: boolean;
   offline?: boolean;
   initialTab?: Tab;
+  pilot?: boolean;
 }) {
   const [ledger, setLedger] = useState(initial),
     [tab, setTab] = useState<Tab>(initialTab),
@@ -329,63 +331,105 @@ export function EarningsStudio({
       </p>
       {tab === "Overview" && (
         <>
-          <div className="en-overview">
-            <section className="en-cash">
-              <div>
-                <span className="en-caption">Recorded receipts</span>
-                <span className="en-badge">{periodName}</span>
+          {pilot && !offline && (
+            <section aria-labelledby="pilot-owed">
+              <div className="en-section-title">
+                <h2 id="pilot-owed">Who owes what</h2>
+                <span className="en-muted">
+                  Off-platform payments · {currency}
+                </span>
               </div>
-              <h2>{money(received, currency)}</h2>
-              <p>Payments recorded in your ledger</p>
-              <div className="en-cash-actions">
-                <button disabled={offline} onClick={() => create("receipt")}>
-                  <ArrowDownLeft />
-                  Record a payment
-                </button>
-                <button onClick={() => setTab("Payments")}>
-                  View payments
-                  <ArrowUpRight />
-                </button>
-              </div>
-              <CashChart ledger={ledger} currency={currency} />
+              {open.length ? (
+                open.map((o) => (
+                  <button
+                    className="en-collect"
+                    key={o.id}
+                    onClick={() => {
+                      setFollowUp("");
+                      setSelected(o);
+                    }}
+                  >
+                    <span>
+                      <strong>{o.client}</strong>
+                      <small>
+                        {o.title} · due {date(o.due)}
+                      </small>
+                    </span>
+                    <span>
+                      <b>{money(outstanding(ledger, o), currency)}</b>
+                      <Status o={o} l={ledger} />
+                    </span>
+                  </button>
+                ))
+              ) : (
+                <p>No outstanding amounts recorded in this currency.</p>
+              )}
+              <p className="en-muted">
+                Brand payment reports and your receipt confirmation are
+                separate. AURA does not hold or settle funds.
+              </p>
             </section>
-            <section className="en-position">
-              <h2>A clear picture.</h2>
-              <div>
-                <span>
-                  Agreed value <small>selected period</small>
-                </span>
-                <strong>{money(agreed, currency)}</strong>
-              </div>
-              <div>
-                <span>
-                  Outstanding <small>all dates</small>
-                </span>
-                <strong>{money(balance, currency)}</strong>
-              </div>
-              <div>
-                <span>
-                  Overdue <small>all dates</small>
-                </span>
-                <strong className={overdue > 0n ? "en-late" : ""}>
-                  {money(overdue, currency)}
-                </strong>
-              </div>
-              <div>
-                <span>
-                  Expenses <small>selected period</small>
-                </span>
-                <strong>{money(spent, currency)}</strong>
-              </div>
-              <footer>
-                <span>Receipts less expenses</span>
-                <b>{money(received - spent, currency)}</b>
-              </footer>
-              <small>
-                Cash contribution before tax and other unrecorded costs.
-              </small>
-            </section>
-          </div>
+          )}
+          <details open={!pilot} className="workspace-drawer">
+            <summary>Financial overview and records</summary>
+            <div className="en-overview">
+              <section className="en-cash">
+                <div>
+                  <span className="en-caption">Recorded receipts</span>
+                  <span className="en-badge">{periodName}</span>
+                </div>
+                <h2>{money(received, currency)}</h2>
+                <p>Payments recorded in your ledger</p>
+                <div className="en-cash-actions">
+                  <button disabled={offline} onClick={() => create("receipt")}>
+                    <ArrowDownLeft />
+                    Record a payment
+                  </button>
+                  <button onClick={() => setTab("Payments")}>
+                    View payments
+                    <ArrowUpRight />
+                  </button>
+                </div>
+                <CashChart ledger={ledger} currency={currency} />
+              </section>
+              <section className="en-position">
+                <h2>A clear picture.</h2>
+                <div>
+                  <span>
+                    Agreed value <small>selected period</small>
+                  </span>
+                  <strong>{money(agreed, currency)}</strong>
+                </div>
+                <div>
+                  <span>
+                    Outstanding <small>all dates</small>
+                  </span>
+                  <strong>{money(balance, currency)}</strong>
+                </div>
+                <div>
+                  <span>
+                    Overdue <small>all dates</small>
+                  </span>
+                  <strong className={overdue > 0n ? "en-late" : ""}>
+                    {money(overdue, currency)}
+                  </strong>
+                </div>
+                <div>
+                  <span>
+                    Expenses <small>selected period</small>
+                  </span>
+                  <strong>{money(spent, currency)}</strong>
+                </div>
+                <footer>
+                  <span>Receipts less expenses</span>
+                  <b>{money(received - spent, currency)}</b>
+                </footer>
+                <small>
+                  Cash contribution before tax and other unrecorded costs.
+                </small>
+              </section>
+            </div>
+          </details>
           <div className="en-bottom-grid">
             <section>
               <div className="en-section-title">
