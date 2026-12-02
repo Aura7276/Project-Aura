@@ -85,3 +85,7 @@ Same-version immutable accepted agreement; external attachment discrepancies res
 
 ## Outstanding decisions / dependencies
 Legal agreement templates, enforceability, signature evidence, dispute authority, file limits, retention and exact transitions pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M12 — In progress: pilot navigation suppresses general conversation and performance panels while retaining their implementation for rollout restoration. Agreement, deliverables, deadlines, latest submitted version and revision-request counts remain prominent. Existing exact-version review/approval controls are unchanged. Revision allowance is not yet a structured agreed field; the UI points to agreed terms and never invents an allowance. AURA_PILOT_ENABLED=false restores the complete room navigation.

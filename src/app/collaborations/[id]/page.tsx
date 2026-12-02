@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pilotEnabled } from "@/config/pilot";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { collaborationWorkspace } from "@/server/collaborations/service";
@@ -24,6 +25,7 @@ export default async function Page({
   return (
     <main>
       <CollaborationRoom
+        pilot={pilotEnabled}
         initial={initial}
         execute={executeCollaboration.bind(null, id)}
       />

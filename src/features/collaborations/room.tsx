@@ -135,10 +135,12 @@ export function CollaborationRoom({
   initial,
   execute,
   preview = false,
+  pilot = false,
 }: {
   initial: Workspace;
   execute?: Execute;
   preview?: boolean;
+  pilot?: boolean;
 }) {
   const [workspace, setWorkspace] = useState(initial),
     [tab, setTab] = useState<Tab>("Overview"),
@@ -291,6 +293,8 @@ export function CollaborationRoom({
           <span className="co-muted">{c.category}</span>
           <nav aria-label="Collaboration sections">
             {tabs.map((t, i) => {
+              if (pilot && ["Conversation", "Performance"].includes(t))
+                return null;
               const Icon = [
                 Layers3,
                 Film,
@@ -412,6 +416,12 @@ export function CollaborationRoom({
                   <span className="co-muted">The brief</span>
                   <h2>The agreed direction.</h2>
                   <p>{agreement.terms}</p>
+                  {pilot && (
+                    <p className="co-muted">
+                      Revision allowance: refer to the agreed scope. No separate
+                      allowance has been recorded here.
+                    </p>
+                  )}
                   <button
                     className="co-text-button"
                     onClick={() => setTab("Agreement")}
@@ -444,7 +454,20 @@ export function CollaborationRoom({
                       </span>
                       <span className="co-row-title">
                         <strong>{d.title}</strong>
-                        <small>{d.format}</small>
+                        <small>
+                          {d.format} ·{" "}
+                          {d.submissions.length
+                            ? `latest v${Math.max(...d.submissions.map((s) => s.number))}`
+                            : "No submission yet"}{" "}
+                          ·{" "}
+                          {
+                            d.submissions.filter(
+                              (s) =>
+                                s.review?.decision === "Revision requested",
+                            ).length
+                          }{" "}
+                          revision requests
+                        </small>
                       </span>
                       <span className="co-due">{date(d.due)}</span>
                       <State d={d} />
@@ -643,7 +666,7 @@ export function CollaborationRoom({
               </details>
             </section>
           )}
-          {tab === "Conversation" && (
+          {!pilot && tab === "Conversation" && (
             <section className="co-conversation">
               <div className="co-section-title">
                 <h2>A shared conversation</h2>
@@ -928,7 +951,7 @@ export function CollaborationRoom({
               )}
             </section>
           )}
-          {tab === "Performance" && (
+          {!pilot && tab === "Performance" && (
             <section>
               <div className="co-section-title">
                 <div>
