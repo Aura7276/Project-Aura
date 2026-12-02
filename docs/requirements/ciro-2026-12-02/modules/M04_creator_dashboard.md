@@ -52,3 +52,7 @@ Personalization never grants permissions. Distinguish zero, unavailable, stale a
 
 ## Outstanding decisions / dependencies
 AI limits, digest delivery, milestone definitions, dashboard exact layout and search indexing pending.
+
+## Implementation — 2 December 2026
+
+AURA-PILOT-M04 — In progress: pilot dashboard leads with one evidence-aware next action; missing Instagram evidence produces an honest connect-first state. Existing widgets and workflows remain in a keyboard-operable disclosure. Recommendation-to-published-Reel comparison remains dependent on the audit/outcome integration; this UI does not assert that comparison exists.
