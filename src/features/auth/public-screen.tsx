@@ -5,6 +5,7 @@ import { Field, IdentityFields, PasswordFields } from "./fields";
 import { TokenForm } from "./token";
 import { configured } from "@/server/auth/session";
 import { safeContext } from "./validation";
+import { enabledProviders } from "@/server/auth/providers";
 export type Query = Promise<Record<string, string | string[] | undefined>>;
 export async function PublicScreen({
   mode,
@@ -27,6 +28,8 @@ export async function PublicScreen({
     </>
   );
   const signup = mode === "register";
+  const providers =
+    signup || mode === "login" ? await enabledProviders() : { google: false };
   return (
     <>
       <h1>
@@ -53,18 +56,39 @@ export async function PublicScreen({
               ? "Password updated. Sign in again."
               : q.notice === "rate"
                 ? "Too many attempts. Please try again later."
-                : "We couldn’t complete that request. Check your details and try again."}
+                : q.notice === "session"
+                  ? "Sign in to continue."
+                  : q.notice === "credentials"
+                    ? "The email and password were not accepted. If you haven’t registered yet, create an account first. Otherwise, reset your password."
+                    : q.notice === "unverified"
+                      ? "Verify your email before signing in. Open the verification email or request a new one below."
+                      : q.notice === "auth_unavailable"
+                        ? "The sign-in service could not complete your request. Please try again shortly."
+                        : q.notice === "restricted"
+                          ? "Your account could not open this workspace. Please contact support."
+                          : q.notice === "input"
+                            ? "Check all required fields. Passwords must match and contain 12–128 characters."
+                            : "We couldn’t complete that request. Please try again."}
+        </p>
+      )}
+      {q.notice === "unverified" && (
+        <p>
+          <Link href="/verify-email">Resend verification email</Link>
         </p>
       )}
       {signup || mode === "login" ? (
         <>
-          <form className="oauth-form" action={a.google}>
-            {hidden}
-            <Submit>Continue with Google</Submit>
-          </form>
-          <div className="email-divider">
-            <span>or use email</span>
-          </div>
+          {providers.google && (
+            <>
+              <form className="oauth-form" action={a.google}>
+                {hidden}
+                <Submit>Continue with Google</Submit>
+              </form>
+              <div className="email-divider">
+                <span>or use email</span>
+              </div>
+            </>
+          )}
           <form action={signup ? a.register : a.login}>
             {hidden}
             <Field name="email" type="email" label="Email address" />

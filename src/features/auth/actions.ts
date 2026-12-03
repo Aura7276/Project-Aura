@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { loginFailure } from "./login-failure";
 import { requestClient } from "@/server/database/client";
 import {
   actor,
@@ -64,10 +65,11 @@ export async function login(f: FormData) {
     password: value(f, "password"),
   });
   if (error) {
+    const reason = loginFailure(error);
     console.warn(
-      JSON.stringify({ category: "security", event: "login_denied" }),
+      JSON.stringify({ category: "security", event: "login_denied", reason }),
     );
-    stop("/login", error.status === 429 ? "rate" : "credentials");
+    stop("/login", reason);
   }
   redirect("/account/continue");
 }
