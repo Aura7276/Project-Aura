@@ -48,7 +48,10 @@ export default async function Page() {
         </p>
       </section>
       <details className="workspace-drawer">
-        <summary>Your workspace, plans and progress</summary>
+        <summary>More from your workspace</summary>
+        <p>
+          <Link href="/creator/trends">Trend alerts & preferences →</Link>
+        </p>
         <DashboardView d={d} />
       </details>
     </>

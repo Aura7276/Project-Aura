@@ -22,6 +22,7 @@ const link = z.union([
 ]);
 export const itemSchema = z.object({
   sourceReview: z.uuid().optional(),
+  sourceAlert: z.uuid().optional(),
   id: z.uuid(),
   title: z.string().trim().min(1).max(180),
   format: z.enum(formats),

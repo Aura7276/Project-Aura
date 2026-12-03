@@ -548,6 +548,7 @@ Original M23-F identifiers are unavailable (partial reconstruction of 71 histori
 | G11 Offboarding revokes access, keeps records                                                                                 | Implemented (local PostgreSQL) | Either side ends the relationship; grants and assignments end at once; fees, approvals, grant history and activity kept                                                                                                                                                                            |
 
 Source — AURA_Requirements_v0.14/modules/M23_agency_studio.md. See `M23_COMPLETE_REPORT.md`.
+
 ## M22 — Brand Finance
 
 Each of M22-F01–M22-F73 is tracked individually in [M22_REQUIREMENTS_TRACEABILITY.md](M22_REQUIREMENTS_TRACEABILITY.md). Source implementation, database validation and acceptance are distinguished. Overall status: In progress.
@@ -555,3 +556,5 @@ Each of M22-F01–M22-F73 is tracked individually in [M22_REQUIREMENTS_TRACEABIL
 ## Ciro pilot implementation
 
 AURA-PILOT-M01 — Implemented: gated audit-to-next-Reel homepage; illustrative example labelled; legacy homepage retained. Manual acceptance pending. Remaining pilot requirements are In progress, not completed by importing their specification. Approved overlay: ../requirements/ciro-2026-12-02/18_APPROVED_PILOT_CHANGESET.md.
+
+AURA-PILOT-M02–M12 and AURA-PILOT-M25 — In progress; each corresponding updated module Markdown records implemented slices and pending integrations. AURA-PILOT-M13 — Implemented UI prioritization, awaiting hosted integration/manual acceptance. No automated video audit, Meta sync, live trend acquisition or measured performance comparison is represented as completed.

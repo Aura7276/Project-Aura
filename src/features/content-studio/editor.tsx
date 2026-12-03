@@ -96,6 +96,11 @@ export function Editor({
   );
   return (
     <section className="cs-editor">
+      {item.sourceAlert && (
+        <p>
+          <a href="/creator/trends">Source trend & limitations ↗</a>
+        </p>
+      )}
       {item.sourceReview && (
         <p>
           <a href={`/creator/recommendations?review=${item.sourceReview}`}>

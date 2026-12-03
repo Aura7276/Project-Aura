@@ -1,5 +1,9 @@
 # Development roadmap
 
+## Ciro pilot realignment — 3 December 2026
+
+Branch: `feature/ciro-product-strategy-realignment`. M01–M13 have module-scoped implementation commits; the complete approved scope is **In progress**, not accepted or fully implemented. The updated module files under `docs/requirements/ciro-2026-12-02/modules/` record actual changes and remaining dependencies. M25 adds an opt-in in-app inbox and draft handoff. Seven additive pilot migrations await database deployment. Meta authorization/sync, automated video analysis, comparable-window outcome measurement, refreshed public Reel data and structured agreed revision allowances remain unfinished. Pilot niche, active caps and permitted trend-source thresholds are intentionally unset. No merge to main is authorized.
+
 Each phase is separately authorized, implemented, tested and accepted before advancing. Review the module F IDs and proposed AC IDs, resolve business decisions, design permission boundaries and migrations, build a vertical slice, verify real behavior and obtain owner acceptance.
 
 | Phase | Deliverable                        | Status                                  |
