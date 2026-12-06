@@ -251,7 +251,7 @@ describe.skipIf(!enabled)(
     describe("concurrency (separate database connections)", () => {
       const mk = (k: string) =>
         sql(
-          `do $$ declare a uuid[]; wid uuid; begin a := t.mkuser('${k}@example.test', false); insert into t.ids(k,u,s) values ('${k}',a[1],a[2]); perform t.me('${k}'); perform public.aura_complete_identity('Test ${k}','IN',true,''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator ${k}',null); reset role; update t.ids set w=wid where t.ids.k='${k}'; end $$`,
+          `do $$ declare a uuid[]; wid uuid; begin a := t.mkuser('${k}@example.test', false); insert into t.ids(k,u,s) values ('${k}',a[1],a[2]); perform t.me('${k}'); perform public.aura_complete_identity('Test ${k}','IN','2000-01-01',''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator ${k}',null); reset role; update t.ids set w=wid where t.ids.k='${k}'; end $$`,
         );
       const seed = async (k: string, handle: string) => {
         const r = await session(

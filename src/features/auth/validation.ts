@@ -1,4 +1,24 @@
 import { z } from "zod";
+// Today's calendar date in UTC as YYYY-MM-DD.
+export function todayUtc(now = new Date()) {
+  return now.toISOString().slice(0, 10);
+}
+// A real YYYY-MM-DD date, not in the future and at most 120 years ago.
+// There is no minimum age (owner decision, 6 December 2026).
+export function validDateOfBirth(value: string, today = todayUtc()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
+  )
+    return false;
+  const [y, m, d] = today.split("-").map(Number);
+  const oldest = `${String(y - 120).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  return value <= today && value >= oldest;
+}
 export const identitySchema = z.object({
   name: z.string().trim().min(1).max(120),
   country: z
@@ -6,7 +26,7 @@ export const identitySchema = z.object({
     .trim()
     .toUpperCase()
     .regex(/^[A-Z]{2}$/),
-  adult: z.literal("on"),
+  dateOfBirth: z.string().refine((value) => validDateOfBirth(value)),
   mobile: z.string().regex(/^(?:\+[1-9]\d{6,14})?$/),
 });
 export const passwordSchema = z.string().min(12).max(128);

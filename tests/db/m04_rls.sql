@@ -30,12 +30,12 @@ create function t.activate(k text) returns void language plpgsql as $$ begin
 do $$ declare a uuid[]; kk text; wid uuid; begin
  foreach kk in array array['a','b','c','d','e','f'] loop a := t.mkuser(kk||'@example.test'); insert into t.ids(k,u,s) values(kk,a[1],a[2]); end loop;
  foreach kk in array array['a','b','e','f'] loop
-  perform t.me(kk); perform public.aura_complete_identity('Test '||kk,'IN',true,''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator '||kk,null); reset role; update t.ids set w=wid where ids.k=kk;
+  perform t.me(kk); perform public.aura_complete_identity('Test '||kk,'IN','2000-01-01',''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator '||kk,null); reset role; update t.ids set w=wid where ids.k=kk;
  end loop;
- perform t.me('c'); perform public.aura_complete_identity('Test c','IN',true,''); reset role;
+ perform t.me('c'); perform public.aura_complete_identity('Test c','IN','2000-01-01',''); reset role;
  insert into aura_identity.workspace(founder,request_id,kind,name,business_kind) select u,gen_random_uuid(),'brand','Brand c','company' from t.ids where k='c';
  insert into aura_identity.membership select w.id,w.founder,'owner',true from aura_identity.workspace w where kind='brand';
- perform t.me('d'); perform public.aura_complete_identity('Test d','IN',true,''); reset role;
+ perform t.me('d'); perform public.aura_complete_identity('Test d','IN','2000-01-01',''); reset role;
  insert into aura_identity.workspace(founder,request_id,kind,name) select u,gen_random_uuid(),'agency','Agency d' from t.ids where k='d';
  insert into aura_identity.membership select w.id,w.founder,'owner',true from aura_identity.workspace w where kind='agency';
  insert into t.ids(k,w) select 'wbrand',id from aura_identity.workspace where kind='brand'; insert into t.ids(k,w) select 'wagency',id from aura_identity.workspace where kind='agency';

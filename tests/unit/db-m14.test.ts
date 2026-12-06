@@ -259,7 +259,7 @@ describe.skipIf(!enabled)(
           "do $$ declare a uuid[]; wid uuid; begin a := t.mkuser('m14race@example.test', true); insert into t.ids(k,u,s) values ('z', a[1], a[2]); insert into aura_identity.workspace(founder,request_id,kind,name,business_kind) values (a[1], gen_random_uuid(), 'brand', 'Race Brand', 'startup') returning id into wid; insert into aura_identity.membership values (wid, a[1], 'owner', true); update t.ids set w = wid where k = 'z'; end $$;",
         );
         sql(
-          "select t.mfa('z'); select public.aura_complete_identity('Test z','IN',true,''); select public.aura_brand_save_profile(t.ws('z'), '{\"public_name\":\"Race Brand\"}');",
+          "select t.mfa('z'); select public.aura_complete_identity('Test z','IN','2000-01-01',''); select public.aura_brand_save_profile(t.ws('z'), '{\"public_name\":\"Race Brand\"}');",
         );
         const res = await Promise.all(
           [1, 2, 3].map((n) =>

@@ -21,3 +21,7 @@ No project credentials, Docker runtime or Supabase CLI were available for live a
 The initial regression run passed 17 unit tests and 49 browser tests with zero skips. The browser suite includes public registration and anonymous workspace redirects. Live authentication checks are separately gated by infrastructure.
 
 For the two-identity isolation regression, create two confirmed, independent disposable email/password users without MFA or shared memberships. Set AURA_DISPOSABLE_AUTH_TEST=true, AURA_TEST_A_EMAIL, AURA_TEST_A_PASSWORD, AURA_TEST_B_EMAIL and AURA_TEST_B_PASSWORD in the test shell. Run `node --env-file-if-exists=.env.local scripts/check-m02-isolation.mjs`. The script creates test profile/workspace records, checks membership-filtered listing and denied cross-tenant selection, then signs out. Use a disposable database.
+
+## Date of birth (6 December 2026)
+
+By owner decision, registration and identity completion require a date of birth and no longer ask for 18+ confirmation. There is no minimum age. See the decision register entry "M02 date of birth replaces 18+ attestation" and migration `20261218000100_m02_date_of_birth.sql`, which must be applied before the updated app is deployed: the app now calls `aura_complete_identity` with `p_date_of_birth`.

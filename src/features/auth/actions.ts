@@ -47,7 +47,7 @@ export async function register(f: FormData) {
         name: info.data.name,
         country: info.data.country,
         mobile: info.data.mobile,
-        adult: true,
+        date_of_birth: info.data.dateOfBirth,
       },
     },
   });
@@ -137,12 +137,12 @@ export async function completeIdentity(f: FormData) {
   const { client } = await actor();
   const info = identitySchema.safeParse(Object.fromEntries(f));
   if (!info.success) stop("/identity", "input");
-  const { name, country, mobile } = info.data;
+  const { name, country, mobile, dateOfBirth } = info.data;
   const { error } = await client.rpc("aura_complete_identity", {
     p_name: name,
     p_country: country,
     p_mobile: mobile,
-    p_adult: true,
+    p_date_of_birth: dateOfBirth,
   });
   if (error) stop("/identity", "failed");
   redirect("/account/continue");

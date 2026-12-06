@@ -4,13 +4,46 @@ import {
   identitySchema,
   safeContext,
   isRecentMfa,
+  validDateOfBirth,
 } from "@/features/auth/validation";
-it("requires adult confirmation and accepts an international profile without a phone", () => {
-  const profile = { name: "Fixture", country: "br", mobile: "", adult: "on" };
+it("requires a date of birth and accepts an international profile without a phone", () => {
+  const profile = {
+    name: "Fixture",
+    country: "br",
+    mobile: "",
+    dateOfBirth: "2000-05-17",
+  };
   expect(identitySchema.parse(profile).country).toBe("BR");
-  expect(identitySchema.safeParse({ ...profile, adult: "" }).success).toBe(
-    false,
-  );
+  expect(
+    identitySchema.safeParse({ ...profile, dateOfBirth: "" }).success,
+  ).toBe(false);
+  expect(
+    identitySchema.safeParse({
+      ...profile,
+      adult: "on",
+      dateOfBirth: undefined,
+    }).success,
+  ).toBe(false);
+});
+it("accepts any real past date of birth with no minimum age", () => {
+  const today = "2026-12-06";
+  for (const ok of [
+    "2000-05-17",
+    "2008-12-07",
+    "2026-12-06",
+    "2008-02-29",
+    "1906-12-06",
+  ])
+    expect(validDateOfBirth(ok, today)).toBe(true);
+  for (const bad of [
+    "2026-12-07",
+    "2001-02-30",
+    "1906-12-05",
+    "17/05/2000",
+    "",
+    "2000-5-17",
+  ])
+    expect(validDateOfBirth(bad, today)).toBe(false);
 });
 it("bounds return context to internal identifiers", () => {
   expect(safeContext("campaign", "/login")).toBeNull();

@@ -192,7 +192,7 @@ async function seedUser({
     aal: "aal1",
   };
   let sql = `insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values(${q(uid)}::uuid,${q(email)},now(),${q(JSON.stringify({ name, country }))}::jsonb);\ninsert into auth.sessions(id,user_id) values(${q(sid)}::uuid,${q(uid)}::uuid);\n`;
-  sql += `${claimsSql(claims)}select public.aura_complete_identity(${q(name)},${q(country)},true,'') \\g /dev/null\n`;
+  sql += `${claimsSql(claims)}select public.aura_complete_identity(${q(name)},${q(country)},'2000-01-01','') \\g /dev/null\n`;
   if (kind === "creator")
     sql += `select public.aura_create_workspace(${q(randomUUID())}::uuid,'creator',${q(name)},null);\n`;
   const r = await psql(sql);

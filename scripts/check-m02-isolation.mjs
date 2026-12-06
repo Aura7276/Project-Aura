@@ -27,7 +27,7 @@ async function run() {
       const result = await client.rpc("aura_complete_identity", {
         p_name: "Isolation test fixture",
         p_country: "IN",
-        p_adult: true,
+        p_date_of_birth: "2000-01-01",
         p_mobile: "",
       });
       assert.equal(result.error, null);

@@ -26,9 +26,9 @@ create function t.acc(a uuid, k text default 'a') returns jsonb language sql as 
 do $$ declare a uuid[]; kk text; wid uuid; begin
  foreach kk in array array['a','b','e','c','d','r','r2','r3'] loop a := t.mkuser(kk||'@example.test', kk not in ('a','b','e')); insert into t.ids(k,u,s) values(kk,a[1],a[2]); end loop;
  foreach kk in array array['a','b','e'] loop
-  perform t.me(kk); perform public.aura_complete_identity('Test '||kk,'IN',true,''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator '||kk,null); reset role; update t.ids set w=wid where ids.k=kk;
+  perform t.me(kk); perform public.aura_complete_identity('Test '||kk,'IN','2000-01-01',''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator '||kk,null); reset role; update t.ids set w=wid where ids.k=kk;
  end loop;
- foreach kk in array array['c','d','r','r2','r3'] loop perform t.mfa(kk); perform public.aura_complete_identity('Test '||kk,'IN',true,''); reset role; end loop;
+ foreach kk in array array['c','d','r','r2','r3'] loop perform t.mfa(kk); perform public.aura_complete_identity('Test '||kk,'IN','2000-01-01',''); reset role; end loop;
  insert into aura_identity.workspace(founder,request_id,kind,name,business_kind) select u,gen_random_uuid(),'brand','Brand c','company' from t.ids where k='c';
  insert into aura_identity.membership select w.id,w.founder,'owner',true from aura_identity.workspace w where kind='brand'; update t.ids set w=(select id from aura_identity.workspace where kind='brand') where k='c';
  insert into aura_identity.workspace(founder,request_id,kind,name) select u,gen_random_uuid(),'agency','Agency d' from t.ids where k='d';
@@ -49,7 +49,7 @@ create function t.insight(fp text, hash text, rule text default 'rule.one', prio
  select jsonb_build_object('fingerprint', fp, 'category', 'data_quality', 'rule_key', rule, 'rule_version', 1, 'priority', prio, 'title', 'Title ' || fp, 'explanation', 'Because.', 'evidence', jsonb_build_object('n', 1), 'limitations', '[]'::jsonb, 'action', 'Do it', 'link', '/creator/analytics', 'data_hash', hash) $$;
 create function t.mkcreator(kk text) returns void language plpgsql as $$ declare a uuid[]; wid uuid; begin
  a := t.mkuser(kk||'@example.test', false); insert into t.ids(k,u,s) values(kk,a[1],a[2]);
- perform t.me(kk); perform public.aura_complete_identity('Test '||kk,'IN',true,''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator '||kk,null); reset role; update t.ids set w=wid where t.ids.k=kk; end $$;
+ perform t.me(kk); perform public.aura_complete_identity('Test '||kk,'IN','2000-01-01',''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator '||kk,null); reset role; update t.ids set w=wid where t.ids.k=kk; end $$;
 
 -- M09 helpers. Fixture: activate Creator workspaces directly (onboarding itself is covered by the M03 suite).
 create function t.activate(kk text) returns void language plpgsql as $$ begin
@@ -115,7 +115,7 @@ grant execute on function t.err(text) to authenticated;
 create table t.tk(k text primary key, v text); grant all on t.tk to authenticated;
 -- M23 fixtures (superuser, labelled): Agency d gains staff d2 (MFA), d3 (MFA) and d4 (MFA, never assigned); Creator a gets an authenticator.
 do $$ declare x uuid[]; kk text; f uuid := gen_random_uuid(); begin
- foreach kk in array array['d2','d3','d4'] loop x := t.mkuser(kk||'@example.test', true); insert into t.ids(k,u,s,w) values(kk,x[1],x[2],t.ws('d')); perform t.mfa(kk); perform public.aura_complete_identity('Staff '||kk,'IN',true,''); reset role;
+ foreach kk in array array['d2','d3','d4'] loop x := t.mkuser(kk||'@example.test', true); insert into t.ids(k,u,s,w) values(kk,x[1],x[2],t.ws('d')); perform t.mfa(kk); perform public.aura_complete_identity('Staff '||kk,'IN','2000-01-01',''); reset role;
   insert into aura_identity.membership values (t.ws('d'), x[1], 'member', true); end loop;
  insert into auth.mfa_factors(id,user_id,status) values (f, t.uid('a'), 'verified'); update auth.sessions set factor_id = f where id = (select s from t.ids where k = 'a');
  perform t.activate('a');

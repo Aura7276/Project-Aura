@@ -36,6 +36,7 @@ export function Field({
                 name: "name",
                 country: "country",
                 code: "one-time-code",
+                dateOfBirth: "bday",
               } as Record<string, string>
             )[name]
           }
@@ -60,10 +61,12 @@ export function IdentityFields({
   name = "",
   country = "",
   mobile = "",
+  dateOfBirth = "",
 }: {
   name?: string;
   country?: string;
   mobile?: string;
+  dateOfBirth?: string;
 }) {
   return (
     <>
@@ -83,10 +86,12 @@ export function IdentityFields({
           optional
         />
       </details>
-      <label>
-        <input name="adult" type="checkbox" required />I confirm I am at least
-        18 years old.
-      </label>
+      <Field
+        name="dateOfBirth"
+        type="date"
+        label="Date of birth"
+        initial={dateOfBirth}
+      />
     </>
   );
 }

@@ -253,7 +253,7 @@ describe.skipIf(!enabled)(
       // Fixture: fresh Creator users with empty workspaces, so these tests do not depend on the scenario script's leftovers.
       const mk = (k: string) =>
         sql(
-          `do $$ declare a uuid[]; wid uuid; begin a := t.mkuser('${k}@example.test', false); insert into t.ids(k,u,s) values ('${k}',a[1],a[2]); perform t.me('${k}'); perform public.aura_complete_identity('Test ${k}','IN',true,''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator ${k}',null); reset role; update t.ids set w=wid where k='${k}'; end $$`,
+          `do $$ declare a uuid[]; wid uuid; begin a := t.mkuser('${k}@example.test', false); insert into t.ids(k,u,s) values ('${k}',a[1],a[2]); perform t.me('${k}'); perform public.aura_complete_identity('Test ${k}','IN','2000-01-01',''); wid := public.aura_create_workspace(gen_random_uuid(),'creator','Creator ${k}',null); reset role; update t.ids set w=wid where k='${k}'; end $$`,
         );
       const count = (k: string) =>
         sql(
@@ -402,7 +402,7 @@ describe.skipIf(!enabled)(
           (
             await session(
               "profile",
-              `select t.mfa('r4');\nselect public.aura_complete_identity('Test r4','IN',true,'');\n`,
+              `select t.mfa('r4');\nselect public.aura_complete_identity('Test r4','IN','2000-01-01','');\n`,
             )
           ).code,
         ).toBe(0);
