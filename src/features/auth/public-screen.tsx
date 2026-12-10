@@ -4,7 +4,7 @@ import * as a from "./actions";
 import { Field } from "./fields";
 import { TokenForm } from "./token";
 import { configured } from "@/server/auth/session";
-import { safeContext, todayUtc } from "./validation";
+import { isRole, safeContext, todayUtc } from "./validation";
 import { RegisterForm } from "./register-form";
 import { enabledProviders } from "@/server/auth/providers";
 export type Query = Promise<Record<string, string | string[] | undefined>>;
@@ -33,22 +33,18 @@ export async function PublicScreen({
     signup || mode === "login" ? await enabledProviders() : { google: false };
   return (
     <>
-      <h1>
-        {
+      {/* Sign-up titles each of its steps itself. */}
+      {!signup && (
+        <h1>
           {
-            login: "Welcome back",
-            register: "Create your AURA account",
-            "verify-email": "Verify your email",
-            "forgot-password": "Recover your account",
-            "reset-password": "Set a new password",
-          }[mode]
-        }
-      </h1>
-      {signup && (
-        <p className="identity-lede">
-          One account to grow as a creator or work with creators. It takes about
-          a minute.
-        </p>
+            {
+              login: "Welcome back",
+              "verify-email": "Verify your email",
+              "forgot-password": "Recover your account",
+              "reset-password": "Set a new password",
+            }[mode]
+          }
+        </h1>
       )}
       {!configured() && (
         <p role="status">
@@ -91,6 +87,13 @@ export async function PublicScreen({
         <RegisterForm
           today={todayUtc()}
           context={ctx}
+          initialRole={
+            isRole(q.role)
+              ? q.role
+              : ctx?.kind === "campaign"
+                ? "creator"
+                : null
+          }
           showGoogle={providers.google}
           google={a.google}
         />

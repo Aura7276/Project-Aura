@@ -13,7 +13,7 @@ export const metadata = {
 function Register() {
   return (
     <Button asChild>
-      <a href={destinationPath("register")}>
+      <a href={destinationPath("register") + "?role=creator"}>
         Creator registration <ArrowUpRight />
       </a>
     </Button>

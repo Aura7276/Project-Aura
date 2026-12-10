@@ -45,7 +45,7 @@ export type RegisterState = {
   // selects included, shows the values sent back.
   attempt?: number;
   errors?: FieldErrors<RegistrationField>;
-  values?: IdentityValues & { email: string };
+  values?: IdentityValues & { email: string; role: string };
   notice?: "rate" | "failed" | "unavailable" | "weak";
 };
 function firstErrors<K extends string>(error: z.ZodError) {
@@ -72,6 +72,7 @@ export async function register(
 ): Promise<RegisterState> {
   const attempt = (previous.attempt ?? 0) + 1;
   const values = {
+    role: value(f, "role").slice(0, 16),
     email: value(f, "email").slice(0, 254),
     ...identityValues(f),
   };
@@ -102,6 +103,7 @@ export async function register(
         country: data.country,
         mobile: data.mobile,
         date_of_birth: data.dateOfBirth,
+        intended_role: data.role,
       },
     },
   });

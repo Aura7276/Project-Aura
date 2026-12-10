@@ -70,6 +70,8 @@ export function Field({
   max,
   placeholder,
   inputMode,
+  onChange,
+  describedBy: extraDescribedBy,
 }: {
   name: string;
   label: string;
@@ -82,6 +84,9 @@ export function Field({
   max?: string;
   placeholder?: string;
   inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  onChange?: React.ChangeEventHandler<HTMLInputElement>;
+  // Extra element ids that describe this field, such as a live meter.
+  describedBy?: string;
 }) {
   const [visible, setVisible] = useState(false);
   const generated = useId();
@@ -101,8 +106,13 @@ export function Field({
           inputMode={inputMode}
           spellCheck={type === "email" ? false : undefined}
           aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy({ id, hint, error })}
+          aria-describedby={
+            [describedBy({ id, hint, error }), extraDescribedBy]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
           autoComplete={autoComplete[name]}
+          onChange={onChange}
         />
         {type === "password" && (
           <button

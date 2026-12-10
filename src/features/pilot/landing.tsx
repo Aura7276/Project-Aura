@@ -19,7 +19,7 @@ export function PilotLanding() {
         </p>
         <div className="pilot-actions">
           <Button asChild>
-            <Link href="/register">
+            <Link href="/register?role=creator">
               Find your next move <ArrowUpRight />
             </Link>
           </Button>
@@ -105,7 +105,7 @@ export function PilotLanding() {
         </div>
         <div>
           <Button asChild>
-            <Link href="/register">
+            <Link href="/register?role=creator">
               Get started <ArrowUpRight />
             </Link>
           </Button>

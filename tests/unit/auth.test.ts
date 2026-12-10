@@ -1,7 +1,10 @@
 import { expect, it } from "vitest";
 import { loginFailure } from "@/features/auth/login-failure";
 import {
+  accountSchema,
   callbackOrigin,
+  isRole,
+  roleSchema,
   identitySchema,
   registrationSchema,
   safeContext,
@@ -110,10 +113,17 @@ it("reports every sign-up problem against its own field", () => {
   });
   const paths = result.error?.issues.map((issue) => issue.path[0]);
   expect(paths).toEqual(
-    expect.arrayContaining(["email", "password", "name", "dateOfBirth"]),
+    expect.arrayContaining([
+      "role",
+      "email",
+      "password",
+      "name",
+      "dateOfBirth",
+    ]),
   );
   expect(
     registrationSchema.safeParse({
+      role: "creator",
       email: " person@example.com ",
       password: "a long enough phrase",
       confirm: "a long enough phrase",
@@ -124,6 +134,7 @@ it("reports every sign-up problem against its own field", () => {
   ).toMatchObject({ email: "person@example.com", country: "IN", mobile: "" });
   expect(
     registrationSchema.safeParse({
+      role: "brand",
       email: "person@example.com",
       password: "a long enough phrase",
       confirm: "a different phrase",
@@ -160,4 +171,21 @@ it("derives the link origin safely instead of crashing", () => {
     { AURA_SITE_URL: "https://aura.example/path" },
   ])
     expect(callbackOrigin(env(bad))).toBeNull();
+});
+it("checks each sign-up step with the same rules as the server", () => {
+  expect(isRole("creator")).toBe(true);
+  expect(isRole("admin")).toBe(false);
+  expect(roleSchema.safeParse({}).error?.issues[0].message).toBe(
+    "Choose one of the two options.",
+  );
+  expect(roleSchema.safeParse({ role: "brand" }).success).toBe(true);
+  const account = accountSchema.safeParse({
+    email: "person@example.com",
+    password: "a long enough phrase",
+    confirm: "not the same phrase",
+  });
+  expect(account.error?.issues[0]).toMatchObject({
+    path: ["confirm"],
+    message: "Passwords don’t match.",
+  });
 });

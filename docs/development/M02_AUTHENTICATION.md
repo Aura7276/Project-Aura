@@ -34,3 +34,7 @@ By owner decision, registration and identity completion require a date of birth 
 - After a successful submit the visitor lands on /verify-email with a "check your inbox" notice.
 - Identity completion (/identity) uses the same fields and error handling.
 - Deployment: set `AURA_SITE_URL` to the stable production origin and add `<origin>/auth/callback` and `<origin>/reset-password` to the Supabase redirect allowlist.
+
+## Role-first sign-up (10 December 2026)
+
+Sign-up is three steps in one form: role (creator or brand), account (email, password with a live strength guide, confirmation) and about you (name, country, date of birth, optional mobile, with a recap of role and email). Back keeps every value. `?role=creator` or `?role=brand` skips step 1. The role is saved as `intended_role` in the account's metadata; workspace creation still decides what the person can do.

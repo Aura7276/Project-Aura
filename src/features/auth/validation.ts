@@ -66,17 +66,46 @@ export const emailSchema = z
   .min(1, "Enter your email address.")
   .max(254, "Use 254 characters or fewer.")
   .pipe(z.email("Enter a valid email address, like name@example.com."));
+// What the person mainly wants from AURA; tailors sign-up copy and is kept
+// as `intended_role` so onboarding can start in the right place.
+export const roles = ["creator", "brand"] as const;
+export type Role = (typeof roles)[number];
+export const isRole = (value: unknown): value is Role =>
+  roles.includes(value as Role);
 export const registrationSchema = identitySchema
   .extend({
+    role: z.enum(roles, "Choose one of the two options."),
     email: emailSchema,
     password: passwordSchema,
-    confirm: z.string().default(""),
+    confirm: z
+      .string()
+      .default("")
+      .pipe(z.string().min(1, "Re-enter your password.")),
   })
   .refine((values) => values.password === values.confirm, {
     path: ["confirm"],
     message: "Passwords don’t match.",
   });
+// Per-step checks for the three-step sign-up, using the same rules and
+// messages as registrationSchema so the browser and server agree.
+export const accountSchema = z
+  .object({
+    email: emailSchema,
+    password: passwordSchema,
+    confirm: z
+      .string()
+      .default("")
+      .pipe(z.string().min(1, "Re-enter your password.")),
+  })
+  .refine((values) => values.password === values.confirm, {
+    path: ["confirm"],
+    message: "Passwords don’t match.",
+  });
+export const roleSchema = z.object({
+  role: z.enum(roles, "Choose one of the two options."),
+});
 export type RegistrationField =
+  | "role"
   | "email"
   | "name"
   | "country"

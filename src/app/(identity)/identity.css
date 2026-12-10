@@ -363,3 +363,247 @@
 .optional-contact[open] summary {
   margin-bottom: 0.4rem;
 }
+
+/* Three-step sign-up: role, account, about you. */
+.register-flow h1 {
+  margin: 0.35rem 0 0;
+  outline: none;
+}
+.register-flow .identity-lede {
+  margin: 0.6rem 0 1.5rem;
+}
+.register-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+  margin-bottom: 1.4rem;
+}
+.identity-shell .register-back,
+.identity-shell .register-change {
+  background: transparent;
+  color: var(--forest);
+  min-height: 2.25rem;
+  padding: 0 0.6rem 0 0.3rem;
+  margin-left: -0.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  border-radius: 0.4rem;
+}
+.identity-shell .register-back:hover,
+.identity-shell .register-change:hover {
+  background: #eef0e8;
+}
+.register-progress {
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.register-progress li {
+  width: 2.25rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--rule);
+  transition: background-color 200ms ease;
+}
+.register-progress li[data-state="done"] {
+  background: #71805b;
+}
+.register-progress li[data-state="current"] {
+  background: var(--forest);
+}
+.identity-shell .register-count {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5d6a55;
+}
+.register-step {
+  display: grid;
+  gap: 1.1rem;
+}
+.register-step[hidden] {
+  display: none;
+}
+.register-flow .register-form {
+  gap: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+/* Role cards: a native radio inside a large, clickable label. */
+.role-options {
+  display: grid;
+  gap: 0.75rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.role-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 3rem 1.1rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.85rem;
+  background: white;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+.identity-shell .role-card {
+  display: grid;
+}
+.role-card:hover {
+  border-color: #9aa38f;
+  background: #fbfbf7;
+}
+.role-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.role-card:has(input:focus-visible) {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+.role-card:has(input:checked) {
+  border-color: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--forest);
+  background: #fbfcf4;
+}
+.role-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.7rem;
+  background: var(--lime);
+  color: var(--forest);
+}
+.role-body {
+  display: grid;
+  gap: 0.2rem;
+}
+.role-title {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-midnight);
+}
+.role-text {
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-muted-ink);
+}
+.role-check {
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid #9aa38f;
+  color: transparent;
+}
+.role-card:has(input:checked) .role-check {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--lime);
+}
+
+/* Password strength: three segments and a plain label. */
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.1rem;
+  margin-top: -0.6rem;
+  font-size: 0.8rem;
+  color: var(--color-muted-ink);
+}
+.strength[data-level="none"] {
+  visibility: hidden;
+}
+.strength-bars {
+  display: flex;
+  gap: 0.25rem;
+}
+.strength-bars i {
+  width: 1.6rem;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: var(--rule);
+}
+.strength[data-level="0"] .strength-bars i:nth-child(1) {
+  background: var(--color-destructive);
+}
+.strength[data-level="1"] .strength-bars i:nth-child(-n + 2) {
+  background: var(--color-warning);
+}
+.strength[data-level="2"] .strength-bars i {
+  background: var(--color-success);
+}
+
+/* Recap on the last step, with a way back. */
+.register-recap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.4rem 0.55rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: #fafaf5;
+  font-size: 0.88rem;
+}
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.register-recap-email {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-muted-ink);
+}
+.identity-shell .register-change {
+  margin: 0;
+  padding: 0 0.6rem;
+  font-weight: 600;
+}
+.identity-shell .register-flow .register-form > button[type="submit"] {
+  width: 100%;
+  min-height: 3.1rem;
+  font-size: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .register-progress li,
+  .role-card {
+    transition: none;
+  }
+}
