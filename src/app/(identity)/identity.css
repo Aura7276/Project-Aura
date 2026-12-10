@@ -93,9 +93,6 @@
   gap: clamp(2rem, 7vw, 7rem);
   align-items: start;
 }
-.identity-print {
-  display: none;
-}
 .identity-shell article {
   margin: 0 auto;
   width: 100%;
@@ -156,29 +153,173 @@
   font-size: 0.87rem;
   margin-block: 1.25rem;
 }
-@media (min-width: 55rem) {
-  .identity-spread {
+.identity-spread {
+  max-width: 38rem;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.identity-shell .identity-spread > article {
+  max-width: none;
+}
+@media (min-width: 40rem) {
+  .identity-shell article {
+    margin-block: clamp(1rem, 4vw, 3rem);
+    padding: clamp(2rem, 4vw, 2.75rem);
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-panel);
+  }
+  .identity-shell article h1 {
+    font-size: clamp(2.3rem, 4vw, 3rem);
+  }
+}
+.identity-lede {
+  color: var(--color-muted-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Fields: label, optional hint, control, error, in that order. */
+.identity-shell .account-field {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+.identity-shell .account-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: block;
+}
+.field-optional {
+  font-weight: 400;
+  color: var(--color-muted-ink);
+}
+.identity-shell .field-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--color-muted-ink);
+}
+.account-control {
+  position: relative;
+}
+.identity-shell .field-error {
+  margin: 0;
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--color-destructive);
+}
+.field-error svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+.identity-shell .account-field [aria-invalid="true"] {
+  border-color: var(--color-destructive);
+  border-width: 2px;
+}
+.identity-shell input:focus-visible,
+.identity-shell select:focus-visible,
+.identity-shell button:focus-visible,
+.identity-shell summary:focus-visible,
+.identity-shell a:focus-visible,
+.error-summary:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+.identity-shell select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23374539' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 0.85rem center;
+  cursor: pointer;
+}
+.identity-shell input[type="date"] {
+  font: inherit;
+}
+.field-row {
+  display: grid;
+  gap: 1.1rem;
+}
+@media (min-width: 30rem) {
+  .field-row {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .identity-print {
-    display: grid;
-    position: sticky;
-    top: 2rem;
-    align-content: space-between;
-    background: var(--forest);
-    color: var(--lime);
-    padding: clamp(1.5rem, 3vw, 3rem);
-    min-height: min(72vh, 45rem);
-    overflow: hidden;
-  }
-  .identity-print svg {
-    width: 100%;
-    max-height: 53vh;
-  }
-  .identity-print span {
-    font: italic clamp(4rem, 8vw, 8rem)/0.9 var(--font-editorial);
-    letter-spacing: -0.085em;
-  }
+}
+
+/* Sign-up and identity forms: two short sections, one primary action. */
+.identity-shell .register-form {
+  gap: 1.75rem;
+}
+.register-form fieldset {
+  display: grid;
+  gap: 1.1rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.register-form legend {
+  padding: 0 0 0.9rem;
+  width: 100%;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+.identity-shell .register-form > button:last-child {
+  width: 100%;
+  min-height: 3.1rem;
+  font-size: 1rem;
+}
+.identity-shell button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.account-switch {
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--color-muted-ink);
+}
+.account-switch a {
+  color: var(--forest);
+  font-weight: 600;
+}
+.error-summary {
+  margin-block: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 2px solid var(--color-destructive);
+  border-radius: 0.5rem;
+  background: #fbf1f1;
+}
+.error-summary h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-destructive);
+}
+.error-summary p {
+  margin: 0;
+}
+.error-summary ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+.error-summary a {
+  color: var(--color-destructive);
 }
 
 .workspace-facts {

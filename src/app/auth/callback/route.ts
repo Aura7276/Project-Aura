@@ -9,6 +9,9 @@ export async function GET(request: Request) {
     configured() &&
     !(await (await requestClient()).auth.exchangeCodeForSession(code)).error;
   return NextResponse.redirect(
-    new URL(ok ? "/account/continue" : "/login?notice=oauth", callbackOrigin()),
+    new URL(
+      ok ? "/account/continue" : "/login?notice=oauth",
+      callbackOrigin() ?? new URL(request.url).origin,
+    ),
   );
 }

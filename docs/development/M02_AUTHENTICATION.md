@@ -25,3 +25,12 @@ For the two-identity isolation regression, create two confirmed, independent dis
 ## Date of birth (6 December 2026)
 
 By owner decision, registration and identity completion require a date of birth and no longer ask for 18+ confirmation. There is no minimum age. See the decision register entry "M02 date of birth replaces 18+ attestation" and migration `20261218000100_m02_date_of_birth.sql`, which must be applied before the updated app is deployed: the app now calls `aura_complete_identity` with `p_date_of_birth`.
+
+## Sign-up redesign (10 December 2026)
+
+- Single centred card on all account screens; the side panel is removed.
+- Sign-up fields: email, password, confirm password, full name, country (list, India first), date of birth (picker capped at today) and an optional mobile number.
+- Errors appear under each field and in a focused summary with links; typed values are kept, passwords are not. A Supabase weak-password rejection is shown on the password field.
+- After a successful submit the visitor lands on /verify-email with a "check your inbox" notice.
+- Identity completion (/identity) uses the same fields and error handling.
+- Deployment: set `AURA_SITE_URL` to the stable production origin and add `<origin>/auth/callback` and `<origin>/reset-password` to the Supabase redirect allowlist.

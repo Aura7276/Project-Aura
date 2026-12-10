@@ -16,6 +16,8 @@ import {
   passwordSchema,
   identitySchema,
   isRecentMfa,
+  registrationSchema,
+  type RegistrationField,
 } from "./validation";
 const value = (f: FormData, k: string) => String(f.get(k) ?? "");
 function stop(path: string, notice: string): never {
@@ -25,35 +27,111 @@ async function publicClient(path: string) {
   if (!configured()) stop(path, "provider");
   return requestClient();
 }
-export async function register(f: FormData) {
-  const email = emailSchema.safeParse(value(f, "email"));
-  const pass = passwordSchema.safeParse(value(f, "password"));
-  const info = identitySchema.safeParse(Object.fromEntries(f));
-  if (
-    !email.success ||
-    !pass.success ||
-    !info.success ||
-    pass.data !== value(f, "confirm")
-  )
-    stop("/register", "input");
+// Emailed links and OAuth need a known site origin; without one, explain
+// instead of failing with a server error.
+function linkOrigin(path: string) {
+  return callbackOrigin() ?? stop(path, "unavailable");
+}
+
+export type FieldErrors<K extends string> = Partial<Record<K, string>>;
+type IdentityValues = {
+  name: string;
+  country: string;
+  dateOfBirth: string;
+  mobile: string;
+};
+export type RegisterState = {
+  // Counts failed attempts; the form remounts on each so every field,
+  // selects included, shows the values sent back.
+  attempt?: number;
+  errors?: FieldErrors<RegistrationField>;
+  values?: IdentityValues & { email: string };
+  notice?: "rate" | "failed" | "unavailable" | "weak";
+};
+function firstErrors<K extends string>(error: z.ZodError) {
+  const fields = z.flattenError(error).fieldErrors as Record<
+    string,
+    string[] | undefined
+  >;
+  return Object.fromEntries(
+    Object.entries(fields).map(([key, list]) => [key, list?.[0]]),
+  ) as FieldErrors<K>;
+}
+// Values are echoed back so a failed attempt never empties the form.
+// Passwords are deliberately not.
+const identityValues = (f: FormData): IdentityValues => ({
+  name: value(f, "name").slice(0, 120),
+  country: value(f, "country").slice(0, 2),
+  dateOfBirth: value(f, "dateOfBirth").slice(0, 10),
+  mobile: value(f, "mobile").slice(0, 32),
+});
+
+export async function register(
+  previous: RegisterState,
+  f: FormData,
+): Promise<RegisterState> {
+  const attempt = (previous.attempt ?? 0) + 1;
+  const values = {
+    email: value(f, "email").slice(0, 254),
+    ...identityValues(f),
+  };
+  const parsed = registrationSchema.safeParse({
+    ...values,
+    password: value(f, "password"),
+    confirm: value(f, "confirm"),
+  });
+  if (!parsed.success)
+    return {
+      attempt,
+      values,
+      errors: firstErrors<RegistrationField>(parsed.error),
+    };
+  if (!configured()) return { attempt, values, notice: "unavailable" };
+  const origin = callbackOrigin();
+  if (!origin) return { attempt, values, notice: "unavailable" };
   await captureContext(f.get("kind"), f.get("value"));
-  const client = await publicClient("/register");
+  const client = await requestClient();
+  const data = parsed.data;
   const { error } = await client.auth.signUp({
-    email: email.data,
-    password: pass.data,
+    email: data.email,
+    password: data.password,
     options: {
-      emailRedirectTo: callbackOrigin() + "/auth/callback",
+      emailRedirectTo: origin + "/auth/callback",
       data: {
-        name: info.data.name,
-        country: info.data.country,
-        mobile: info.data.mobile,
-        date_of_birth: info.data.dateOfBirth,
+        name: data.name,
+        country: data.country,
+        mobile: data.mobile,
+        date_of_birth: data.dateOfBirth,
       },
     },
   });
-  if (error && error.code !== "user_already_exists")
-    stop("/register", error.status === 429 ? "rate" : "failed");
-  redirect("/verify-email");
+  // An existing address gets the same outcome, so sign-up never reveals
+  // who already has an account.
+  if (error && error.code !== "user_already_exists") {
+    console.warn(
+      JSON.stringify({
+        category: "security",
+        event: "sign_up_failed",
+        code: error.code,
+        status: error.status,
+      }),
+    );
+    if (error.code === "weak_password")
+      return {
+        attempt,
+        values,
+        errors: {
+          password:
+            "Choose a less common password. This one appears in known data breaches or is too easy to guess.",
+        },
+      };
+    return {
+      attempt,
+      values,
+      notice: error.status === 429 ? "rate" : "failed",
+    };
+  }
+  redirect("/verify-email?notice=sent");
 }
 export async function login(f: FormData) {
   await captureContext(f.get("kind"), f.get("value"));
@@ -79,7 +157,7 @@ export async function google(f: FormData) {
   const { data, error } = await client.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: callbackOrigin() + "/auth/callback",
+      redirectTo: linkOrigin("/login") + "/auth/callback",
       skipBrowserRedirect: true,
     },
   });
@@ -93,7 +171,9 @@ export async function resend(f: FormData) {
   const { error } = await client.auth.resend({
     type: "signup",
     email: email.data,
-    options: { emailRedirectTo: callbackOrigin() + "/auth/callback" },
+    options: {
+      emailRedirectTo: linkOrigin("/verify-email") + "/auth/callback",
+    },
   });
   if (error?.status === 429) stop("/verify-email", "rate");
   stop("/verify-email", "requested");
@@ -103,7 +183,7 @@ export async function recover(f: FormData) {
   const email = emailSchema.safeParse(value(f, "email"));
   if (!email.success) stop("/forgot-password", "input");
   const { error } = await client.auth.resetPasswordForEmail(email.data, {
-    redirectTo: callbackOrigin() + "/reset-password",
+    redirectTo: linkOrigin("/forgot-password") + "/reset-password",
   });
   if (error?.status === 429) stop("/forgot-password", "rate");
   stop("/forgot-password", "requested");
@@ -133,10 +213,26 @@ export async function resetPassword(f: FormData) {
   if (signedOut.error) stop("/security", "revoke");
   stop("/login", "changed");
 }
-export async function completeIdentity(f: FormData) {
+export type IdentityState = {
+  attempt?: number;
+  errors?: FieldErrors<keyof IdentityValues>;
+  values?: IdentityValues;
+  notice?: "failed";
+};
+export async function completeIdentity(
+  previous: IdentityState,
+  f: FormData,
+): Promise<IdentityState> {
+  const attempt = (previous.attempt ?? 0) + 1;
   const { client } = await actor();
-  const info = identitySchema.safeParse(Object.fromEntries(f));
-  if (!info.success) stop("/identity", "input");
+  const values = identityValues(f);
+  const info = identitySchema.safeParse(values);
+  if (!info.success)
+    return {
+      attempt,
+      values,
+      errors: firstErrors<keyof IdentityValues>(info.error),
+    };
   const { name, country, mobile, dateOfBirth } = info.data;
   const { error } = await client.rpc("aura_complete_identity", {
     p_name: name,
@@ -144,7 +240,7 @@ export async function completeIdentity(f: FormData) {
     p_mobile: mobile,
     p_date_of_birth: dateOfBirth,
   });
-  if (error) stop("/identity", "failed");
+  if (error) return { attempt, values, notice: "failed" };
   redirect("/account/continue");
 }
 export async function resume() {

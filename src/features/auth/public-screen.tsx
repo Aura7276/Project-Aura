@@ -1,10 +1,11 @@
 import { Submit } from "./submit";
 import Link from "next/link";
 import * as a from "./actions";
-import { Field, IdentityFields, PasswordFields } from "./fields";
+import { Field } from "./fields";
 import { TokenForm } from "./token";
 import { configured } from "@/server/auth/session";
-import { safeContext } from "./validation";
+import { safeContext, todayUtc } from "./validation";
+import { RegisterForm } from "./register-form";
 import { enabledProviders } from "@/server/auth/providers";
 export type Query = Promise<Record<string, string | string[] | undefined>>;
 export async function PublicScreen({
@@ -43,6 +44,12 @@ export async function PublicScreen({
           }[mode]
         }
       </h1>
+      {signup && (
+        <p className="identity-lede">
+          One account to grow as a creator or work with creators. It takes about
+          a minute.
+        </p>
+      )}
       {!configured() && (
         <p role="status">
           Sign-in is currently unavailable. Please try again later.
@@ -50,25 +57,29 @@ export async function PublicScreen({
       )}
       {q.notice && q.notice !== "provider" && (
         <p role="status">
-          {q.notice === "requested"
-            ? "If your address is eligible, check your inbox."
-            : q.notice === "changed"
-              ? "Password updated. Sign in again."
-              : q.notice === "rate"
-                ? "Too many attempts. Please try again later."
-                : q.notice === "session"
-                  ? "Sign in to continue."
-                  : q.notice === "credentials"
-                    ? "The email and password were not accepted. If you haven’t registered yet, create an account first. Otherwise, reset your password."
-                    : q.notice === "unverified"
-                      ? "Verify your email before signing in. Open the verification email or request a new one below."
-                      : q.notice === "auth_unavailable"
-                        ? "The sign-in service could not complete your request. Please try again shortly."
-                        : q.notice === "restricted"
-                          ? "Your account could not open this workspace. Please contact support."
-                          : q.notice === "input"
-                            ? "Check all required fields. Passwords must match and contain 12–128 characters."
-                            : "We couldn’t complete that request. Please try again."}
+          {q.notice === "sent"
+            ? "Check your inbox. We’ve sent a link to confirm your email address; open it to finish creating your account. It can take a minute to arrive."
+            : q.notice === "unavailable"
+              ? "Account emails aren’t available on this site yet. Please try again later."
+              : q.notice === "requested"
+                ? "If your address is eligible, check your inbox."
+                : q.notice === "changed"
+                  ? "Password updated. Sign in again."
+                  : q.notice === "rate"
+                    ? "Too many attempts. Please try again later."
+                    : q.notice === "session"
+                      ? "Sign in to continue."
+                      : q.notice === "credentials"
+                        ? "The email and password were not accepted. If you haven’t registered yet, create an account first. Otherwise, reset your password."
+                        : q.notice === "unverified"
+                          ? "Verify your email before signing in. Open the verification email or request a new one below."
+                          : q.notice === "auth_unavailable"
+                            ? "The sign-in service could not complete your request. Please try again shortly."
+                            : q.notice === "restricted"
+                              ? "Your account could not open this workspace. Please contact support."
+                              : q.notice === "input"
+                                ? "Check all required fields. Passwords must match and contain 12–128 characters."
+                                : "We couldn’t complete that request. Please try again."}
         </p>
       )}
       {q.notice === "unverified" && (
@@ -76,7 +87,14 @@ export async function PublicScreen({
           <Link href="/verify-email">Resend verification email</Link>
         </p>
       )}
-      {signup || mode === "login" ? (
+      {signup ? (
+        <RegisterForm
+          today={todayUtc()}
+          context={ctx}
+          showGoogle={providers.google}
+          google={a.google}
+        />
+      ) : mode === "login" ? (
         <>
           {providers.google && (
             <>
@@ -89,29 +107,22 @@ export async function PublicScreen({
               </div>
             </>
           )}
-          <form action={signup ? a.register : a.login}>
+          <form action={a.login}>
             {hidden}
             <Field name="email" type="email" label="Email address" />
-            {signup ? (
-              <>
-                <IdentityFields />
-                <PasswordFields />
-              </>
-            ) : (
-              <Field name="password" type="password" label="Password" />
-            )}
-            <Submit>{signup ? "Create account" : "Log in"}</Submit>
+            <Field name="password" type="password" label="Password" />
+            <Submit>Log in</Submit>
           </form>
           <Link
             href={
-              (signup ? "/login" : "/register") +
+              "/register" +
               (ctx
                 ? "?" +
                   new URLSearchParams({ kind: ctx.kind, value: ctx.value })
                 : "")
             }
           >
-            {signup ? "Already have an account? Log in" : "Create an account"}
+            Create an account
           </Link>{" "}
           · <Link href="/forgot-password">Forgot password?</Link>
         </>

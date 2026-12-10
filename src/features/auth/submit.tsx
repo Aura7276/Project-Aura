@@ -1,10 +1,16 @@
 "use client";
 import { useFormStatus } from "react-dom";
-export function Submit({ children }: { children: React.ReactNode }) {
+export function Submit({
+  children,
+  pendingLabel = "Please wait…",
+}: {
+  children: React.ReactNode;
+  pendingLabel?: string;
+}) {
   const { pending } = useFormStatus();
   return (
     <button disabled={pending} aria-busy={pending}>
-      {pending ? "Please wait…" : children}
+      {pending ? pendingLabel : children}
     </button>
   );
 }
