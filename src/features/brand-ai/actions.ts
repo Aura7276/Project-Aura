@@ -5,6 +5,7 @@ import { z } from "zod";
 import { brandContext } from "@/server/market/service";
 import { brandAi, type Task } from "@/server/brand-ai/service";
 import { ask, providerConfigured } from "@/server/ai/provider";
+import { beginCredits } from "@/server/billing/credits";
 import { rateLimited } from "@/server/security/rate-limit";
 import { SYSTEM, request, tasks } from "./rules";
 
@@ -103,6 +104,13 @@ export async function askAssistant(
     done();
     return { message: note };
   }
+  const permission = await b.client.rpc("aura_ai_permission", {
+    p_purpose: "brand_ai",
+  });
+  if (permission.error || permission.data !== true)
+    return {
+      message: "Allow Brand AI assistance in the Privacy Centre to continue.",
+    };
   const reserve = await brandAi.reserve(b.client, b.workspaceId);
   if (!reserve.ok || reserve.value !== true) {
     await brandAi.record(
@@ -120,10 +128,14 @@ export async function askAssistant(
         "This month's assistant allowance is used up. Your question is saved.",
     };
   }
+  const credits = await beginCredits(b.client, b.workspaceId, "brand.text");
+  if (!credits)
+    return { message: "Check your workspace allowance before trying again." };
   const out = await ask(
     SYSTEM,
     request(c.value.task, prompt, context.value, { horizon }),
   );
+  await credits.finish(out.ok && !!out.answer.text.trim());
   if (!out.ok) {
     const note =
       out.reason === "offline"

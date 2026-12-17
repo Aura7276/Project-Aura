@@ -1,0 +1,447 @@
+.care {
+  --leaf: #193b30;
+  --sub: #506358;
+  --edge: #d7ded3;
+  max-width: 1180px;
+  padding: 32px clamp(18px, 5vw, 70px) 80px;
+  margin: auto;
+  font: 15px/1.55 var(--font-sans);
+  color: var(--leaf);
+  overflow-wrap: anywhere;
+}
+.care * {
+  min-width: 0;
+}
+.care :is(summary, button, select) {
+  cursor: pointer;
+}
+.care button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.care header {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 22px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.care h1 {
+  font: normal clamp(34px, 4.6vw, 61px)/1.1 var(--font-editorial);
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.care h2 {
+  font: 680 21px/1.25 var(--font-heading);
+  letter-spacing: -0.045em;
+  margin: 32px 0 12px;
+}
+.care p,
+.care small {
+  color: var(--sub);
+  font-size: 14px;
+  display: block;
+}
+.care small {
+  font-size: 12px;
+}
+.care p {
+  margin: 10px 0;
+}
+.care-layout {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: clamp(34px, 6vw, 90px);
+  padding-top: 44px;
+}
+.care
+  :is(
+    .care-line,
+    .care-back,
+    .care-mark,
+    nav button,
+    .care-row,
+    .care-btn,
+    .care-tools,
+    .care-confirm,
+    .care-search,
+    .care-hero span,
+    .care-hero button,
+    .care-shortcuts a
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.care-line,
+.care-tools,
+.care-row {
+  flex-wrap: wrap;
+}
+.care-line,
+.care-row,
+.care-shortcuts a {
+  justify-content: space-between;
+}
+.care-mark {
+  padding: 12px 14px 22px;
+  font-weight: 650;
+}
+.care nav button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 510;
+  text-align: left;
+  margin-bottom: 3px;
+}
+.care nav button[aria-current] {
+  background: #e2ebd8;
+  color: #1d412d;
+  font-weight: 640;
+}
+.care nav button:hover,
+.care-tools button:hover {
+  background: #edf1e6;
+}
+.care nav i {
+  background: #a94625;
+  border-radius: 100%;
+  width: 7px;
+  height: 7px;
+}
+.care-shortcuts {
+  display: grid;
+  gap: 18px;
+  border-top: 1px solid var(--edge);
+  margin: 22px 14px;
+  padding-top: 24px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.care-hero {
+  margin: 32px 0;
+  color: #f9fbef;
+  background: #1b3b31;
+  border-radius: 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 38px);
+}
+.care-hero span {
+  font-size: 13px;
+  color: #d9ec93;
+}
+.care .care-hero h2 {
+  font: normal clamp(32px, 3.5vw, 49px)/1.02 var(--font-editorial);
+  margin: 16px 0 28px;
+}
+.care-hero button {
+  font-size: 14px;
+  font-weight: 560;
+}
+.care-hero > svg {
+  position: absolute;
+  height: 98%;
+  width: 48%;
+  right: 0;
+  top: 1%;
+  z-index: -1;
+  transition: transform 0.5s;
+}
+.care-hero:hover > svg {
+  transform: rotate(5deg);
+}
+.care-row,
+.care details {
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+  padding: 22px 0;
+  width: 100%;
+}
+.care-row > div:first-child {
+  flex: 1 1 155px;
+}
+.care-row p,
+.care-row small {
+  margin: 5px 0 0;
+  max-width: 55ch;
+}
+.care-row strong {
+  font-weight: 610;
+}
+.care :is(.care-link, button.care-row, .care-tools a):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.care .care-link {
+  font-weight: 600;
+  color: #2d5942;
+  font-size: 14px;
+  padding-block: 10px;
+}
+.care .care-toggle {
+  width: 46px;
+  height: 28px;
+  flex: none;
+  border-radius: 20px;
+  background: #727b73;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+.care-toggle span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.care .care-toggle[aria-checked="true"] {
+  background: #216046;
+}
+.care-toggle[aria-checked="true"] span {
+  transform: translateX(18px);
+  background: var(--lime);
+}
+.care summary {
+  font-weight: 590;
+  font-size: 15px;
+}
+.care summary svg {
+  display: inline;
+  margin: 0 8px;
+}
+.care .care-btn {
+  font-size: 14px;
+  padding: 12px 18px;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--leaf);
+  color: white;
+  font-weight: 570;
+  min-height: 44px;
+  transition: background 0.18s;
+}
+.care .care-btn:hover {
+  background: #355d45;
+}
+.care-tools {
+  margin: 22px 0 12px;
+}
+.care .care-tools :is(button[aria-pressed], a) {
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  background: #e9ede3;
+  text-transform: capitalize;
+}
+.care .care-tools button[aria-pressed="true"] {
+  background: #d9ec93;
+}
+.care-pill {
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: #e1ebda;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.care-panel,
+.care-empty {
+  border-radius: 20px;
+  background: #e8ede0;
+  padding: 26px;
+  margin: 25px 0;
+}
+.care-panel h2 {
+  margin-top: 0;
+}
+.care-panel p {
+  margin-bottom: 20px;
+}
+.care-empty {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+.care dialog {
+  margin: auto 0 auto auto;
+  width: min(486px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: none;
+  padding: clamp(20px, 3vw, 42px);
+  color: inherit;
+  background: #fafbf7;
+}
+.care dialog::backdrop {
+  background: #10291e9e;
+  backdrop-filter: blur(3px);
+}
+.care dialog .care-line {
+  margin-bottom: 20px;
+}
+.care dialog h2 {
+  flex: 1;
+  margin: 0;
+}
+.care dialog [aria-label="Close"] {
+  padding: 9px;
+}
+.care form,
+.care label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  grid-template-columns: minmax(0, 1fr);
+}
+.care form {
+  margin-top: 20px;
+  gap: 18px;
+}
+.care :is(input:not([type="checkbox"]), select, textarea) {
+  background: white;
+  border: 1px solid #97a99a;
+  min-height: 44px;
+  color: #203729;
+  padding: 12px;
+  font: 400 14px/1.5 var(--font-sans);
+  border-radius: 11px;
+  width: 100%;
+}
+.care textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+.care input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.care .care-confirm {
+  font-weight: 450;
+  align-items: flex-start;
+}
+.care-messages {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.care-messages > div {
+  border-radius: 14px;
+  background: #eef0ea;
+  padding: 15px;
+}
+.care-messages .care-staff {
+  background: #e2eed8;
+}
+.care-messages p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+.care [role="alert"] {
+  color: #923824;
+}
+.care [role="status"]:not(:empty) {
+  padding: 14px 18px;
+  background: #e2eed8;
+  margin-top: 18px;
+  border-radius: 10px;
+}
+.care-desk,
+.care-help {
+  max-width: 890px;
+}
+.care-desk h1 {
+  margin: 24px 0;
+}
+.care .care-search {
+  position: relative;
+  margin: 32px 0;
+}
+.care-search svg {
+  position: absolute;
+  left: 18px;
+}
+.care .care-search input[type="search"] {
+  padding: 19px 22px 19px 50px;
+  font-size: 16px;
+  border-radius: 15px;
+}
+.care-help summary small {
+  display: inline-block;
+  min-width: 150px;
+}
+.care-help summary {
+  font-size: 17px;
+}
+@media (max-width: 800px) {
+  .care-layout {
+    display: block;
+    padding-top: 18px;
+  }
+  .care nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 5px;
+    padding: 4px 0 12px;
+  }
+  .care nav button {
+    width: auto;
+    flex: none;
+    padding: 10px 6px;
+    font-size: 12px;
+    gap: 5px;
+    min-height: 44px;
+  }
+  .care-mark {
+    display: none !important;
+  }
+  .care-body {
+    margin-top: 20px;
+  }
+  .care-shortcuts {
+    margin: 0;
+    padding: 0 4px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    border: 0;
+  }
+  .care-shortcuts a {
+    font-size: 12px;
+  }
+  .care {
+    padding-top: 18px;
+  }
+  .care-help summary small {
+    display: block;
+  }
+  .care-hero > svg {
+    right: -4%;
+    width: 40%;
+  }
+  .care .care-hero h2 {
+    font-size: clamp(30px, 8vw, 34px);
+  }
+  .care-hero {
+    margin: 22px 0;
+  }
+  .care .care-row {
+    gap: 14px;
+  }
+  .care-row > div:first-child {
+    flex-basis: 135px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .care * {
+    transition: none !important;
+  }
+  .care-hero:hover > svg {
+    transform: none;
+  }
+}

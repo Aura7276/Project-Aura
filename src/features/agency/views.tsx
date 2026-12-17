@@ -197,6 +197,11 @@ function Shell({
             {label}
           </Link>
         ))}
+        <Link href={"/notifications?w=" + w}>Notifications</Link>
+        <Link href={"/team?w=" + w}>Team access</Link>
+        <Link href={"/billing?w=" + w}>Plan &amp; usage</Link>
+        <Link href={"/trust?w=" + w}>Trust Centre</Link>
+        <Link href="/privacy-centre">Privacy &amp; support</Link>
       </nav>
       {!verified && current !== "profile" && (
         <p className="ag-callout" role="note">

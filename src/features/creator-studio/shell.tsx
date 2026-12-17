@@ -7,6 +7,9 @@ import {
   Plus,
   Search,
   Settings,
+  Users,
+  Layers3,
+  LockKeyhole,
   Shield,
   Sparkles,
   ArrowLeftRight,
@@ -51,6 +54,34 @@ function AccountMenu({ name, live }: { name: string; live: boolean }) {
         <span>{name}</span>
       </summary>
       <ul className="st-list" style={{ marginTop: "0.5rem" }}>
+        {live && (
+          <li>
+            <Link href="/privacy-centre">
+              <LockKeyhole aria-hidden size={14} /> Privacy &amp; support
+            </Link>
+          </li>
+        )}
+        {live && (
+          <li>
+            <Link href="/trust?creator=1">
+              <Shield size={14} aria-hidden /> Trust Centre
+            </Link>
+          </li>
+        )}
+        {live && (
+          <li>
+            <Link href="/billing?creator=1">
+              <Layers3 aria-hidden size={14} /> Plan &amp; usage
+            </Link>
+          </li>
+        )}
+        {live && (
+          <li>
+            <Link href="/team?creator=1">
+              <Users aria-hidden size={14} /> Team access
+            </Link>
+          </li>
+        )}
         <li>
           <Link href="/creator/settings/dashboard">
             <Settings aria-hidden size={14} /> Dashboard settings

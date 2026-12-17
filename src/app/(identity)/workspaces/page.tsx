@@ -9,6 +9,11 @@ export default async function Page() {
   return (
     <>
       <h1>Your workspaces</h1>
+      <Link href="/team">Teams and invitations</Link>
+      <Link href="/billing">Plans and usage</Link>
+      <Link href="/trust">Trust Centre</Link>
+      <Link href="/privacy-centre">Privacy Centre</Link>
+      <Link href="/account/support">My requests</Link>
       {(data as { id: string; name: string; role: string }[]).map((w) => (
         <form key={w.id} action={a.chooseWorkspace}>
           <input type="hidden" name="workspace" value={w.id} />

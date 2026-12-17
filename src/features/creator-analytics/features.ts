@@ -1,5 +1,4 @@
-// M06-F23: core analytics are free; advanced intelligence and reporting MAY be premium later. Entitlements are not enforced yet (M27 does not exist),
-// so everything is available. This registry marks the intended tiers so M27 can attach to it.
+// M06-F23: keep analytics available during validation. M27 does not enable paid gates.
 export type Tier = "core" | "advanced";
 export const features: Record<string, { label: string; tier: Tier }> = {
   accounts: { label: "Account analytics and history", tier: "core" },
@@ -16,4 +15,5 @@ export const features: Record<string, { label: string; tier: Tier }> = {
   csv: { label: "CSV export", tier: "core" },
 };
 export const entitlementsEnforced = false;
-export const canUse = (feature: keyof typeof features) => feature in features; // M27 will replace this with an entitlement lookup
+export const canUse = (feature: keyof typeof features) =>
+  Object.hasOwn(features, feature);

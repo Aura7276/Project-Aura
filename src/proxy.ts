@@ -24,7 +24,7 @@ export async function proxy(request: NextRequest) {
   const updates: { name: string; value: string; options: CookieOptions }[] = [];
   if (
     provider &&
-    /^\/(account|identity|mfa|security|workspaces|admin)(\/|$)/.test(
+    /^\/(account|identity|mfa|security|privacy-centre|workspaces|admin|trust|billing|team|notifications|creator\/notifications)(\/|$)/.test(
       request.nextUrl.pathname,
     )
   ) {

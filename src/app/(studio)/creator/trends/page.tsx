@@ -38,6 +38,11 @@ export default async function Page({
           changed.
         </p>
       )}
+      {data?.paused && (
+        <p role="status">
+          Trend delivery is paused. Your preferences are saved.
+        </p>
+      )}
       {notice && (
         <p role="status">
           {notice === "saved"

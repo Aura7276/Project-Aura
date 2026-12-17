@@ -1,4 +1,4 @@
-// Only these real events are shown as notifications. There is no unread state, so no badge or count is ever displayed.
+// Activity history is separate from notification receipts.
 const sections: Record<string, string> = {
   identity: "About you",
   social: "Social accounts",

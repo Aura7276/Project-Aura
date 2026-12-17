@@ -87,9 +87,14 @@ export function BrandFrame({
         </nav>
         {!preview && (
           <nav className="bh-business" aria-label="Business">
-            <Link href={"/brand?w=" + workspace.id}>Setup and plans</Link>
+            <Link href={"/brand?w=" + workspace.id}>Setup</Link>
+            <Link href={"/billing?w=" + workspace.id}>Plan &amp; usage</Link>
+            <Link href={"/trust?w=" + workspace.id}>Trust Centre</Link>
+            <Link href="/privacy-centre">Privacy &amp; support</Link>
             <Link href={"/brand/campaigns?w=" + workspace.id}>Campaigns</Link>
             <Link href={"/brand/inbox?w=" + workspace.id}>Inbox</Link>
+            <Link href={"/notifications?w=" + workspace.id}>Notifications</Link>
+            <Link href={"/team?w=" + workspace.id}>Team access</Link>
             <Link href={"/brand/content?w=" + workspace.id}>Content</Link>
             <Link href={"/brand/agencies?w=" + workspace.id}>
               Agency access

@@ -12,6 +12,7 @@ export default async function Page() {
       <h1>Account security</h1>
       <p>{user.email}</p>
       <Link href="/mfa">Manage authenticator</Link>
+      <Link href="/privacy-centre">Privacy and support</Link>
       {factors.data?.totp.map((f) => (
         <form key={f.id} action={a.removeFactor}>
           <input type="hidden" name="factor" value={f.id} />

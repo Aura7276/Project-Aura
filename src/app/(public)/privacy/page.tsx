@@ -6,6 +6,7 @@ export default function Page() {
       title="Privacy"
       intro="The public privacy notice is awaiting approval. For questions about profile visibility or private information, visit the support centre."
     >
+      <PathLink href="/privacy-centre">Open Privacy Centre</PathLink>
       <PathLink href="/support">Visit the support centre</PathLink>
     </Editorial>
   );

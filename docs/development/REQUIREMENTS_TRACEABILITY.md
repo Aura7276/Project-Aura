@@ -558,3 +558,108 @@ Each of M22-F01–M22-F73 is tracked individually in [M22_REQUIREMENTS_TRACEABIL
 AURA-PILOT-M01 — Implemented: gated audit-to-next-Reel homepage; illustrative example labelled; legacy homepage retained. Manual acceptance pending. Remaining pilot requirements are In progress, not completed by importing their specification. Approved overlay: ../requirements/ciro-2026-12-02/18_APPROVED_PILOT_CHANGESET.md.
 
 AURA-PILOT-M02–M12 and AURA-PILOT-M25 — In progress; each corresponding updated module Markdown records implemented slices and pending integrations. AURA-PILOT-M13 — Implemented UI prioritization, awaiting hosted integration/manual acceptance. No automated video audit, Meta sync, live trend acquisition or measured performance comparison is represented as completed.
+
+## M25 · Notifications and alerts
+
+Reconstructed decision IDs remain provisional. Source files are AURA_Requirements_v0.14/M25_notifications_and_alerts.md and the approved Ciro overlay. The shared implementation lives in src/features/notifications and 20261219000100_m25_notifications.sql.
+
+| Scope | Status | Coverage and boundaries |
+| --- | --- | --- |
+| M25-FR01–08 | In progress | Direct active membership, authorized event projection, per-member history and 30-second refresh while visible. No streaming. Resolved reminders and revoked sources leave the feed. |
+| M25-FR09–14 | Deferred | Provider setup, consent, email, push and fallback delivery remain outside the in-app implementation. Existing weekly email interest is preserved. |
+| M25-FR15–23 | In progress | Daily plan actions, weekly social refresh using M05 snoozes, first scheduled dates, marketplace and application updates, milestones. Recurring schedules and evidence-based insights remain pending. |
+| M25-FR24–31 | In progress | Applications, invitations, 24-hour reservation reminders, existing finance thresholds and assigned Agency client activity and approvals. Campaign performance signals, escalation policy and consolidation remain open. |
+| M25-FR32–40 | In progress | Agreements, submissions, reviews, deadlines, disputes, invoices, outstanding obligations and payment reports. Separate formal revision schedules and complete cross-party invoice lifecycle await authoritative source events. |
+| M25-FR41–46 | In progress | Auth audit events, role and delegation changes, social verification, protected critical alerts. Pending moderation, privacy, legal and suspicious activity sources. |
+| M25-FR47–53 | In progress | Search, filters, bookmarks, bulk read, individual read/unread, thread mute, category settings, timezone and quiet hours. Routine events release in daily or Monday batches. Time-sensitive reminders follow quiet hours. No external previews. |
+| M25-FR54–58 | In progress | Rule-based priorities and daily action grouping only. No AI summaries or autonomous business changes. |
+| M25-FR59–65 | In progress | Stable source keys, serialized per-member changes, delivery/open receipts, expiry and revalidation. No paywall. Provider queue, retry worker, M28 administration and M30 retention policy remain pending. |
+| AURA-PILOT-M25 | In progress | Existing M06–M08 opt-in, interval, expiry, latency and provenance flow reused. Local test covers opt-out, deduplication, frequency and expiry. Live ingestion and downstream outcomes remain unverified. |
+
+## M26 · Team management and permissions
+
+Source — AURA_Requirements_v0.14/M26_team_management_and_permissions.md. Implementation in src/features/team, src/app/team, 20261220000100_m26_team_access.sql and tests/db/m26_rls.sql. Initial release remains in progress.
+
+| Scope | Status | Coverage and remaining work |
+| --- | --- | --- |
+| M26-FR01–07 | In progress | M02 memberships and separate scoped team assignments, team switcher, owner safeguard and department labels. Department inheritance pending. |
+| M26-FR08–14 | In progress | Verified-email in-app invitations, expiry, renewal, cancellation, one-time acceptance and optional second administrator review. External email delivery pending. |
+| M26-FR15–32 | In progress | Existing workspace roles plus versioned assignment catalogue and scoped read, comment, review and suggestion actions. Custom roles, richer permissions, compatibility and denial policies pending. |
+| M26-FR33–47 | In progress | Private Creator ownership, reviewed draft caption edits, campaign and collaboration summaries, finance access via M22 and client summaries gated by live M23 view grants. Full delegated editing, publishing and legal authority remain outside these grants. |
+| M26-FR48–59 | In progress | Separate decision maker on reviewed invitations and version-checked Creator caption changes. Cross-module approval routing, financial thresholds and escalation remain pending. |
+| M26-FR60–66 | In progress | Suspension, expiry and revocation for scoped seats, removal of ordinary members, sensitive MFA checks and accepted Brand or Agency transfers. Hosted session and cache invalidation require verification. |
+| M26-FR67–72 | Deferred | Corporate domains, access recertification, emergency policies, enterprise federation, provisioning and device controls. |
+| M26-FR73–77 | In progress | Attributable decisions, notes and recent history. Approval notifications in M25 for eligible direct members. Full reports and access provenance pending. |
+| M26-FR78–85 | Deferred | No AI authority, automated grants, seat limits or paid gates introduced. AI suggestions and enterprise entitlements require later work. |
+
+## M27 · Monetization and subscriptions
+
+Source — AURA_Requirements_v0.14/M27_monetization_and_subscriptions.md. See src/features/billing, src/server/billing/credits.ts, 20261221000100_m27_workspace_billing.sql and tests/db/m27_rls.sql.
+
+| Scope | Status | Coverage and boundaries |
+| --- | --- | --- |
+| M27-FR01–08 | In progress | Workspace-specific freemium foundation. No paid application, ranking, commission or settlement changes. |
+| M27-FR09–36 | In progress | Nine plan entries, comparison, workspace usage, owner preferences and retained free functionality. Paid product capabilities and enterprise agreements require separate approval. |
+| M27-FR37–44 | In progress | Effective-dated INR catalogue in minor units, monthly and annual preferences, tax, discount and renewal fields. No published rates, grandfathering or price notices. |
+| M27-FR45–54 | In progress | M07 and M20 optional credit holds, operation costs, release on failure, monthly reset and remaining usage. Credit packs and provider cost reporting pending. |
+| M27-FR55–63 | In progress | Gated no-card trial and early termination, expiry, grace and owner alerts. Provider checkout, renewals, cancellation, proration and scheduled changes pending. |
+| M27-FR64–71 | In progress | Central allowance lookup, time-limited independent admin overrides, atomic credit ledger and resource counts. No paid resource gates during validation. |
+| M27-FR72–78 | In progress | Restricted event reconciliation, idempotency and statement history. Live provider verification, tax validation, invoice generation and refund processing pending. |
+| M27-FR79–84 | Deferred | No marketplace fees, paid ranking, promotions or financial services activated. |
+| M27-FR85–90 | In progress | Central rollout configuration and audited overrides. Promotion codes, referral allowances, revenue analytics, unit economics and administration interface pending. |
+
+## M28 · Platform administration
+
+| Baseline | Status | Local coverage and gaps |
+| --- | --- | --- |
+| M28-FR01–16 | In progress | Dedicated console, M02 identity, MFA, expiring role assignments and environment checks. Final permission matrix and hosted validation pending. |
+| M28-FR17–23 | In progress | Real counts, daily audits and applications, role-filtered queues and job health. Full retention and recurring revenue measures pending. |
+| M28-FR24–32 | In progress | Purpose-bound directory, reviewed workspace state and AURA session blocks. Recovery, expiring restrictions, provider revocation and relationship review pending. |
+| M28-FR33–40 | In progress | Existing ownership, business and Agency queues with session purpose and role gates. Professional verification and revocation policy pending. |
+| M28-FR41–47 | In progress | Campaign lookup, marketplace and application reviews, reviewed pilot niche and caps. No expanded private collaboration access or contract changes. |
+| M28-FR48–54 | In progress | M27 plan lookup, statement totals by currency and temporary AI allowance approval. Price editing, offers, refunds and live reconciliation pending. |
+| M28-FR55–61 | In progress | Restricted case notes, claim, escalation, resolution and moderation queues. Appeals, emergency restrictions and dispute workflows pending. |
+| M28-FR62–69 | In progress | Reservation switches, metered usage, provider receipt summaries. Model catalogue, prompt versions, routing, budgets and real receipt ingestion pending. |
+| M28-FR70–76 | In progress | Reviewed environment switches, pilot options and change history. Cohorts, experiments, editorial tools and automated rollback pending. |
+| M28-FR77–82 | In progress | Daily aggregates, first and repeat audits, CSV. Acquisition, abandonment and retention analysis pending. |
+| M28-FR83–88 | In progress | Freshness-aware service observations, social jobs and incidents. External monitoring, recovery evidence and maintenance integration pending. |
+| M28-FR89–94 | In progress | Protected audit history, limited fields, step-up and independent decisions. Governance reviews, retention and external audit integration pending. |
+| M28-FR95–98 | In progress | Internally opened support cases, assigned notes and escalation. Customer intake integration, service levels and knowledge base pending. |
+| M28-FR99–100 | Deferred | No automation or autonomous privileged AI actions. |
+
+## M29 · Trust, safety and verification
+
+| Baseline | Status | Local coverage and gaps |
+| --- | --- | --- |
+| M29-FR01–07 | In progress | M02 eligibility, independent checks, versioned case policy. Formal policy publication pending. |
+| M29-FR08–15 | In progress | Optional, gated identity and professional intake. Approved providers and jurisdiction-specific evidence rules pending. |
+| M29-FR16–23 | In progress | Reuses M05 ownership claims and challenges, scoped status only. Additional reassessment and authenticity checks pending. |
+| M29-FR24–32 | In progress | M14 and M23 verification paths, commercial guards, no delegation changes. Additional risk-event checks pending. |
+| M29-FR33–46 | In progress | Private attestation checks, review, information requests, appeals, expiry and revocation. Public badge distribution and new evidence ingestion pending. |
+| M29-FR47–54 | In progress | Attributable reports and partial duplicate prevention. Coordinated abuse detection pending. |
+| M29-FR55–63 | In progress | M10 campaign controls, M11 outreach guards, restricted categories and offer guidance. Additional automated term checks pending. |
+| M29-FR64–78 | In progress | Creator blocks, communication and synthetic-media reports, consent guidance and human decisions. M24 quarantine and advanced detection pending. |
+| M29-FR79–87 | In progress | Restricted reports, case history, purpose, decisions and M25 updates. Priority automation, malicious reporting safeguards and M30 holds pending. |
+| M29-FR88–95 | In progress | Warnings, new commercial restrictions, review removal, independent appeals and reversal. Wider enforcement, emergency expiry and cross-module appeals pending. |
+| M29-FR96–100 | In progress | Participant-only private feedback, report and removal. Further manipulation detection pending. |
+| M29-FR101–106 | In progress | Private schema, RLS, protected history and M28 permissions. M30 lifecycle controls and transparency reports pending. |
+| M29-FR107–110 | In progress | Free safety features and provider-neutral attestation interface. Advanced assurance and partnerships deferred. |
+
+## M30 · Privacy, support and compliance
+
+| Baseline | Status | Local coverage and dependencies |
+| --- | --- | --- |
+| M30-FR01–16 | In progress | Versioned processing inventory, classification and accountable owner fields. Populate and assess real processing activities before launch. |
+| M30-FR17–24 | In progress | Separate versioned opt-ins, withdrawal and event history. Legal grounds, notice approval and actual marketing delivery pending. |
+| M30-FR25–31 | In progress | Owner controls for publication, grants, connected accounts and AI memory. Additional provider integrations pending. |
+| M30-FR32–39 | In progress | Personal summary JSON, authenticated rights intake, replies, targets and escalation. Broader fulfillment and identity validation pending. |
+| M30-FR40–48 | In progress | Separate confirmed personal and organization requests. Manual revocation available. Deactivation, closure execution, retention jobs and hold enforcement pending. |
+| M30-FR49–57 | In progress | Creator and Brand AI permissions checked by assistant actions, memory clearing and existing settings. AI inventory and provider reviews pending. |
+| M30-FR58–69 | In progress | Vendor and processing registers with location and exit guidance. Actual contracts, residency and transfer assessment pending. |
+| M30-FR70–78 | In progress | M28 scopes, staff duties, audit, RLS and control tracking. Operational assurance and independent assessment pending. |
+| M30-FR79–91 | In progress | Security escalation, incident and recovery records. Formal breach reporting, real recovery exercises and validated continuity targets pending. |
+| M30-FR92–105 | In progress | Searchable help, nine support categories, tickets, responses, specialist transfer, ratings and assigned target dates. Secure uploads, AI help and service targets pending. |
+| M30-FR106–112 | In progress | Versioned notice and acknowledgement storage. Public legal text, acceptance workflow and tracking review pending. |
+| M30-FR113–118 | In progress | Restricted, versioned risk, obligation, control and finding records. Reviews and verified evidence pending. |
+| M30-FR119–122 | Deferred | Analytics governance and commercial disclosure assessment remain open. |
+| M30-FR123–125 | In progress | No payment gate on these flows. Enterprise integrations and certifications deferred. |

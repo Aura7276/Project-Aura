@@ -78,8 +78,7 @@ export default async function Page({
                 Weekly email digest
                 <br />
                 <small className="st-hint">
-                  Saved as a preference only. Email delivery is not set up yet,
-                  so nothing will be sent until the notifications module exists.
+                  Preference saved for later. Email delivery is unavailable.
                 </small>
               </span>
             </label>
